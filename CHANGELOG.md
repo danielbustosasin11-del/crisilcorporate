@@ -113,3 +113,8 @@ Registro de cada cambio y arreglo. Lo más reciente arriba.
 ## Pendientes conocidos
 - Las fotos de los envases están en baja resolución (200–270 px de ancho); conviene reemplazarlas por versiones más grandes.
 - Recibir número final de WhatsApp de ventas para el configurador.
+
+## Parte 4c — Casos en una fila, Trato y logos
+- "Casos reales": las 4 tarjetas ahora entran en una sola fila en computadora (en celular se deslizan de lado), más chicas y con textos más cortos.
+- "Nuestros envases, en uso" (antes "en góndola"): Del Valle (video), Trato (3 fotos que cambian solas) y Valerie & Me.
+- Logos reales en la franja de marcas: Yango, COFAR, Del Valle, Trato, Hipermaxi e Illampu (nombre corregido, antes "Ullampu").

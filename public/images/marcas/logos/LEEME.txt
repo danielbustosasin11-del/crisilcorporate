@@ -1,4 +1,0 @@
-Logos de clientes para la franja "Empresas que ya trabajaron con nosotros".
-Guardar aquí cada logo en PNG (sin fondo, horizontal si es posible) con estos nombres exactos:
-yango.png, cofar.png, del-valle.png, trato.png, ullampu.png, b-r.png
-Apenas el archivo está aquí, la página muestra el logo en lugar del nombre.

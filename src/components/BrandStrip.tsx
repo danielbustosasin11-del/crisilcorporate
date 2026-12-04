@@ -2,15 +2,15 @@ import { useState } from "react";
 import { useLang } from "@/lib/i18n";
 
 // MARCAS QUE TRABAJAN CON CRISIL: franja que pasa sola debajo de la portada.
-// LOGOS: guardar cada logo (PNG sin fondo, idealmente horizontal) en /public/images/marcas/logos/
-// con el nombre de `file` (por ejemplo yango.png). Si el archivo no existe, se muestra el nombre escrito.
-const brands: { name: string; file: string }[] = [
-  { name: "Yango", file: "yango.png" },
-  { name: "COFAR", file: "cofar.png" },
-  { name: "Del Valle", file: "del-valle.png" },
-  { name: "Trato", file: "trato.png" },
-  { name: "Ullampu", file: "ullampu.png" },
-  { name: "B&R", file: "b-r.png" },
+// Para sumar una marca: guardar su logo en /public/images/marcas/logos/ y agregar una línea aquí.
+// `size` es la altura del logo (celular / computadora); los logos más cuadrados llevan más altura.
+const brands: { name: string; file: string; size: string }[] = [
+  { name: "Yango", file: "yango.png", size: "h-7 md:h-9" },
+  { name: "COFAR", file: "cofar.png", size: "h-12 md:h-14" },
+  { name: "Del Valle", file: "del-valle.png", size: "h-10 md:h-12" },
+  { name: "Trato", file: "trato.png", size: "h-11 md:h-12 rounded-md" },
+  { name: "Hipermaxi", file: "hipermaxi.png", size: "h-10 md:h-11" },
+  { name: "Illampu", file: "illampu.png", size: "h-14 md:h-16" },
 ];
 
 function Brand({ b }: { b: (typeof brands)[number] }) {
@@ -20,8 +20,9 @@ function Brand({ b }: { b: (typeof brands)[number] }) {
       <img
         src={`/images/marcas/logos/${b.file}`}
         alt={b.name}
+        loading="lazy"
         onError={() => setFailed(true)}
-        className="h-9 w-auto max-w-[150px] object-contain opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0 md:h-11"
+        className={`${b.size} w-auto object-contain mix-blend-multiply opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0`}
       />
     );
   return <span className="display whitespace-nowrap text-3xl font-semibold text-primary/55 md:text-4xl">{b.name}</span>;
