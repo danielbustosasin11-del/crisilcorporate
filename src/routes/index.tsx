@@ -13,7 +13,7 @@ import { Reveal } from "@/components/Reveal";
 import { CaseStudy } from "@/components/CaseStudy";
 import { VideoReel } from "@/components/VideoReel";
 import { InstagramPeek, INSTAGRAM_USER } from "@/components/InstagramPeek";
-import { categories, products, packagingProducts, type Product } from "@/lib/catalog";
+import { bestsellers, categories, products, packagingProducts, type Product } from "@/lib/catalog";
 import { WHATSAPP } from "@/lib/offers";
 import { LangProvider, LanguageGate, LangToggle, translateSpec, useLang } from "@/lib/i18n";
 
@@ -71,12 +71,16 @@ function Index() {
   const [step, setStep] = useState(1);
   const [form, setForm] = useState(initialForm);
   const [details, setDetails] = useState<Product | null>(null);
+  const [showAll, setShowAll] = useState(false);
   useEffect(() => startTracking(), []);
 
   const visibleProducts = useMemo(() => (category === "envases" ? activePackaging : products.filter((p) => p.active && p.category === category)), [category]);
   const update = (key: keyof FormState, value: string) => setForm((current) => ({ ...current, [key]: value }));
   const goTo = (target: string, cat?: string) => {
-    if (cat) setCategory(cat);
+    if (cat) {
+      setCategory(cat);
+      if (cat === "envases") setShowAll(true);
+    }
     setMenuOpen(false);
     window.setTimeout(() => document.querySelector(target)?.scrollIntoView({ behavior: "smooth" }), 30);
   };
@@ -96,25 +100,25 @@ function Index() {
 
   return (
     <main className="min-h-screen overflow-x-clip bg-background">
-      <header className="relative z-30">
+      <header className="absolute inset-x-0 top-0 z-30 text-white">
         <div className="mx-auto flex h-[72px] max-w-[1400px] items-center justify-between gap-3 px-5 md:h-24 md:px-10">
-          <a href="#inicio" className="flex items-center gap-2.5 text-primary">
+          <a href="#inicio" className="flex items-center gap-2.5">
             <img src={logoAsset.url} alt="" className="h-10 w-10 object-contain" />
             <span className="text-xl font-bold tracking-[0.18em]">CRISIL</span>
           </a>
-          <nav className="hidden items-center gap-8 text-sm font-semibold text-foreground/75 lg:flex">
+          <nav className="hidden items-center gap-8 text-sm font-semibold text-white/85 lg:flex">
             {nav.map(([href, es, en, cat]) => (
-              <a key={es} href={href} className="transition-colors hover:text-primary" onClick={(e) => { e.preventDefault(); goTo(href, cat); }}>
+              <a key={es} href={href} className="transition-colors hover:text-white" onClick={(e) => { e.preventDefault(); goTo(href, cat); }}>
                 {t(es, en)}
               </a>
             ))}
           </nav>
-          <div className="flex items-center gap-2 text-primary md:gap-4">
+          <div className="flex items-center gap-2 md:gap-4">
             <LangToggle />
-            <Button className="hidden md:inline-flex" onClick={() => goTo("#cotizar")}>
+            <Button variant="glass" className="hidden md:inline-flex" onClick={() => goTo("#cotizar")}>
               {t("Pedir cotización", "Request a quote")}
             </Button>
-            <Button variant="ghost" className="h-11 w-11 px-0 text-primary lg:hidden" aria-label={t("Abrir menú", "Open menu")} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+            <Button variant="ghost" className="h-11 w-11 px-0 text-white hover:bg-white/10 lg:hidden" aria-label={t("Abrir menú", "Open menu")} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
               {menuOpen ? <X /> : <Menu />}
             </Button>
           </div>
@@ -132,7 +136,7 @@ function Index() {
         )}
       </header>
 
-      {/* 1. Portada: caso Yango */}
+      {/* 1. Portada: anuncios a pantalla completa */}
       <Hero />
 
       {/* 1b. Cotización rápida: 3 toques y abre WhatsApp (también para pedir reunión) */}
@@ -151,7 +155,7 @@ function Index() {
       <TrackOrder />
 
       {/* 6. Catálogo único: regalos, cristalería y envases */}
-      <GiftFlow category={category} setCategory={setCategory} products={visibleProducts} chooseProduct={chooseProduct} viewDetails={setDetails} />
+      <GiftFlow showAll={showAll} setShowAll={setShowAll} category={category} setCategory={setCategory} products={visibleProducts} chooseProduct={chooseProduct} viewDetails={setDetails} />
 
       {selected && <Configurator product={selected} step={step} setStep={setStep} form={form} update={update} />}
 
@@ -219,54 +223,76 @@ function ProductImage({ product, alt }: { product: Product; alt: string }) {
   );
 }
 
-function GiftFlow({ category, setCategory, products, chooseProduct, viewDetails }: { category: string; setCategory: (v: string) => void; products: Product[]; chooseProduct: (p: Product) => void; viewDetails: (p: Product) => void }) {
+function GiftFlow({ showAll, setShowAll, category, setCategory, products, chooseProduct, viewDetails }: { showAll: boolean; setShowAll: (v: boolean) => void; category: string; setCategory: (v: string) => void; products: Product[]; chooseProduct: (p: Product) => void; viewDetails: (p: Product) => void }) {
   const { lang, t } = useLang();
   const pt = useProductText();
   return (
     <section id="regalos" className="scroll-mt-4 px-5 py-20 md:px-10 md:py-28">
       <div className="mx-auto max-w-[1320px]">
         <Reveal>
-        <p className="mb-3 text-sm font-semibold text-primary">{t("Catálogo 2026 · Vidrio reciclado soplado a mano", "2026 Catalog · Hand-blown recycled glass")}</p>
-        <h2 className="display text-5xl leading-none md:text-6xl">{t("Elige tus piezas", "Choose your pieces")}</h2>
+        <h2 className="display text-5xl leading-none md:text-6xl">{showAll ? t("Todo el catálogo", "Full catalog") : t("Los más pedidos", "Bestsellers")}</h2>
         <p className="mt-5 max-w-2xl text-muted-foreground">
-          {t("Regalos corporativos, cristalería y envases para tu marca, todo en un solo lugar. Todas las piezas se pueden personalizar con tu logo. Toca un producto para ver sus fotos y medidas.", "Corporate gifts, glassware and packaging for your brand, all in one place. Every piece can carry your logo. Tap a product to see its photos and measurements.")}
+          {t("Todas las piezas se pueden personalizar con tu logo. Toca una para ver sus fotos y medidas.", "Every piece can carry your logo. Tap one to see its photos and measurements.")}
         </p>
         </Reveal>
-        <div className="mt-10 flex gap-2 overflow-x-auto pb-3">
-          {categories.map((item) => (
-            <Button key={item.id} variant={category === item.id ? "primary" : "outline"} className="shrink-0" onClick={() => setCategory(item.id)}>
-              {lang === "en" ? item.nameEn : item.name}
-            </Button>
+        {showAll && (
+          <div className="mt-10 flex gap-2 overflow-x-auto pb-3">
+            {categories.map((item) => (
+              <Button key={item.id} variant={category === item.id ? "primary" : "outline"} className="shrink-0" onClick={() => setCategory(item.id)}>
+                {lang === "en" ? item.nameEn : item.name}
+              </Button>
+            ))}
+          </div>
+        )}
+        <div className={`${showAll ? "mt-7" : "mt-10"} grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3`}>
+          {(showAll ? products : bestsellers).map((product) => (
+            <ProductCard key={product.id} product={product} chooseProduct={chooseProduct} viewDetails={viewDetails} />
           ))}
         </div>
-        <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-          {products.map((product) => (
-            <article key={product.id} className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card">
-              <button type="button" onClick={() => viewDetails(product)} className={`relative aspect-[4/5] overflow-hidden ${product.category === "envases" ? "bg-white" : "bg-[#efebe5]"}`} aria-label={`${t("Ver detalle de", "View details of")} ${pt.name(product)}`}>
-                <ProductImage product={product} alt={pt.name(product)} />
-                {product.gallery && product.gallery.length > 1 && (
-                  <span className="absolute bottom-2 right-2 rounded-full bg-primary/85 px-2.5 py-1 text-[10px] font-bold text-primary-foreground">
-                    {product.gallery.length} {t("fotos", "photos")}
-                  </span>
-                )}
-              </button>
-              <div className="flex flex-1 flex-col p-4 md:p-5">
-                {product.code && <p className="font-mono text-[10px] font-bold text-muted-foreground">{product.code}</p>}
-                <h3 className="display mt-1 flex-1 text-xl leading-tight md:text-2xl">{pt.name(product)}</h3>
-                <div className="mt-4 flex flex-wrap items-center gap-2">
-                  <Button className="h-9 w-full px-3 text-xs sm:w-auto" onClick={() => chooseProduct(product)}>
-                    {t("Cotizar", "Quote")}
-                  </Button>
-                  <Button variant="ghost" className="hidden h-9 px-2 text-xs sm:inline-flex" onClick={() => viewDetails(product)}>
-                    {t("Detalle", "Details")}
-                  </Button>
-                </div>
-              </div>
-            </article>
-          ))}
+        <div className="mt-10 flex justify-center">
+          {showAll ? (
+            <Button variant="outline" size="lg" onClick={() => { setShowAll(false); document.querySelector("#regalos")?.scrollIntoView({ behavior: "smooth" }); }}>
+              {t("Ver solo los más pedidos", "Show bestsellers only")}
+            </Button>
+          ) : (
+            <Button variant="outline" size="lg" onClick={() => setShowAll(true)}>
+              {t("Ver todo el catálogo", "See the full catalog")}
+            </Button>
+          )}
         </div>
       </div>
     </section>
+  );
+}
+
+function ProductCard({ product, chooseProduct, viewDetails }: { product: Product; chooseProduct: (p: Product) => void; viewDetails: (p: Product) => void }) {
+  const { t } = useLang();
+  const pt = useProductText();
+  return (
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card">
+      <button type="button" onClick={() => viewDetails(product)} className={`relative aspect-[4/5] overflow-hidden ${product.category === "envases" || product.fit === "contain" ? "bg-white" : "bg-[#efebe5]"}`} aria-label={`${t("Ver detalle de", "View details of")} ${pt.name(product)}`}>
+        <ProductImage product={product} alt={pt.name(product)} />
+        {product.badge && (
+          <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-primary shadow-sm">{t(product.badge[0], product.badge[1])}</span>
+        )}
+        {product.gallery && product.gallery.length > 1 && (
+          <span className="absolute bottom-3 right-3 rounded-full bg-primary/85 px-2.5 py-1 text-[11px] font-semibold text-primary-foreground">
+            {product.gallery.length} {t("fotos", "photos")}
+          </span>
+        )}
+      </button>
+      <div className="flex flex-1 flex-col p-4 md:p-5">
+        <h3 className="display flex-1 text-xl leading-tight md:text-2xl">{pt.name(product)}</h3>
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <Button size="sm" className="w-full sm:w-auto" onClick={() => chooseProduct(product)}>
+            {t("Cotizar", "Quote")}
+          </Button>
+          <Button variant="ghost" size="sm" className="hidden sm:inline-flex" onClick={() => viewDetails(product)}>
+            {t("Ver fotos", "See photos")}
+          </Button>
+        </div>
+      </div>
+    </article>
   );
 }
 

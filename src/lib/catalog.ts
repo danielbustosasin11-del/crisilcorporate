@@ -1,4 +1,6 @@
 export type Product = {
+  // Etiqueta corta sobre la foto (español, inglés), por ejemplo "Personalizado"
+  badge?: [string, string];
   id: string;
   name: string;
   nameEn?: string;
@@ -1414,3 +1416,32 @@ export const products: Product[] = [
     active: true,
   },
 ];
+
+
+// LOS MÁS PEDIDOS: los 6 productos que se ven primero en el catálogo.
+// Para cambiarlos, cambiar los ids de esta lista (deben existir en `products` o `packagingProducts`).
+const byId = (id: string) => [...products, ...packagingProducts].find((p) => p.id === id);
+const yangoCustom: Product = {
+  id: "personalizado-yango",
+  name: "Copa con tu logo",
+  nameEn: "Flute with your logo",
+  category: "copas",
+  code: "CH9 + LOGO",
+  description: "Copa flauta soplada a mano con el logo de tu empresa. Así quedaron las copas que hicimos para Yango.",
+  descriptionEn: "A hand-blown flute with your company logo. This is how the flutes we made for Yango turned out.",
+  image: "/images/yango/copas-barra.webp",
+  gallery: ["/images/yango/copas-barra.webp", "/images/yango/copas-primer-plano.webp", "/images/productos/ch9.webp"],
+  customizationAvailable: true,
+  minimumOrder: 25,
+  featured: true,
+  active: true,
+  badge: ["Personalizado", "Custom"],
+};
+export const bestsellers: Product[] = [
+  byId("fernetero") && { ...byId("fernetero")!, badge: ["El más vendido", "Bestseller"] as [string, string] },
+  yangoCustom,
+  byId("mate") && { ...byId("mate")!, fit: "cover" as const },
+  byId("vg"),
+  byId("floreros"),
+  byId("envase-fr") && { ...byId("envase-fr")!, gallery: ["/images/envases/fr-vacio.webp", "/images/envases/fr-lleno.webp"], fit: "contain" as const },
+].filter(Boolean) as Product[];

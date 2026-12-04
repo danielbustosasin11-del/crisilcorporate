@@ -2,6 +2,10 @@
 
 Registro de cada cambio y arreglo. Lo más reciente arriba.
 
+## 2026-12-04 · Parte 2 (solo local, SIN publicar)
+- Portada a pantalla completa con 5 anuncios que rotan: Yango, kits de regalo, vaso fernetero, precio mayorista y 500 familias.
+- Catálogo corto "Los más pedidos" (fernetero, copa con tu logo, mate, vaso globo, floreros y frasco FR). Botón "Ver todo el catálogo" para abrir el resto. Se cambian en `bestsellers` dentro de `src/lib/catalog.ts`.
+
 ## 2026-12-04 · Parte 1 del rediseño (solo local, SIN publicar)
 - Portada fija con las copas de Yango (`Hero.tsx`). Reemplaza los anuncios rotativos, la oferta vencida del 30/11, la nieve y el trineo.
 - Botones nuevos: redondeados, azul CRISIL, sin mayúsculas ni amarillo.
