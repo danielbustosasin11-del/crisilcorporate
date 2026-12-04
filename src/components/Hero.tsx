@@ -32,7 +32,7 @@ const slides: Slide[] = [
       "Unique bowls, goblets and glasses for restaurants, chefs and hotels. Every piece is hand-blown in Cochabamba.",
     ],
     cta: ["Cotizar para mi restaurante", "Quote for my restaurant"],
-    href: wa("Hola, tengo un restaurante u hotel y quisiera cotizar piezas de vidrio soplado como el bowl globo. Nombre y cantidad: "),
+    href: wa("Hola, tengo un restaurante u hotel y quisiera cotizar piezas de vidrio soplado para mi mesa. Nombre y cantidad: "),
     image: "/images/casos/portada-bowl.webp",
     mobileImage: "/images/casos/portada-bowl-movil.webp",
     alt: "Bowl globo de vidrio soplado a mano con un plato de alta cocina servido",

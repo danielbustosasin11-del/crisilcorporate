@@ -47,11 +47,11 @@ const cases: { id: string; name: string; tag: [string, string]; text: [string, s
     name: "Alta cocina",
     tag: ["Restaurantes", "Restaurants"],
     text: [
-      "Nuestro bowl globo, soplado a mano, en la mesa de un restaurante de autor.",
-      "Our hand-blown globe bowl on the table of a chef-driven restaurant.",
+      "Vidrio soplado a mano en la mesa de un restaurante de autor.",
+      "Hand-blown glass on the table of a chef-driven restaurant.",
     ],
     media: [{ src: "/images/casos/bowl-cocina-2.webp" }, { src: "/images/casos/bowl-cocina-1.webp" }],
-    msg: "Hola, tengo un restaurante y me interesan piezas de vidrio soplado como el bowl globo. Restaurante y cantidad: ",
+    msg: "Hola, tengo un restaurante y me interesan piezas de vidrio soplado para mi mesa. Restaurante y cantidad: ",
   },
 ];
 
