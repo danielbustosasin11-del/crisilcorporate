@@ -1,22 +1,30 @@
+import { useState } from "react";
 import { useLang } from "@/lib/i18n";
 
-// MARCAS QUE CONFÍAN EN CRISIL: franja que pasa sola debajo de la portada.
-// Para usar el logo real, guardar la imagen (PNG sin fondo) en /public/images/marcas/logos/
-// y poner la ruta en `logo`. Sin logo se muestra el nombre con letra de la marca CRISIL.
-const brands: { name: string; logo?: string }[] = [
-  { name: "Yango" },
-  { name: "COFAR" },
-  { name: "Del Valle" },
-  { name: "Trato" },
-  { name: "B&R" },
+// MARCAS QUE TRABAJAN CON CRISIL: franja que pasa sola debajo de la portada.
+// LOGOS: guardar cada logo (PNG sin fondo, idealmente horizontal) en /public/images/marcas/logos/
+// con el nombre de `file` (por ejemplo yango.png). Si el archivo no existe, se muestra el nombre escrito.
+const brands: { name: string; file: string }[] = [
+  { name: "Yango", file: "yango.png" },
+  { name: "COFAR", file: "cofar.png" },
+  { name: "Del Valle", file: "del-valle.png" },
+  { name: "Trato", file: "trato.png" },
+  { name: "Ullampu", file: "ullampu.png" },
+  { name: "B&R", file: "b-r.png" },
 ];
 
 function Brand({ b }: { b: (typeof brands)[number] }) {
-  return b.logo ? (
-    <img src={b.logo} alt={b.name} className="h-8 w-auto object-contain opacity-70 grayscale md:h-10" />
-  ) : (
-    <span className="display whitespace-nowrap text-3xl font-semibold text-primary/55 md:text-4xl">{b.name}</span>
-  );
+  const [failed, setFailed] = useState(false);
+  if (!failed)
+    return (
+      <img
+        src={`/images/marcas/logos/${b.file}`}
+        alt={b.name}
+        onError={() => setFailed(true)}
+        className="h-9 w-auto max-w-[150px] object-contain opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0 md:h-11"
+      />
+    );
+  return <span className="display whitespace-nowrap text-3xl font-semibold text-primary/55 md:text-4xl">{b.name}</span>;
 }
 
 export function BrandStrip() {

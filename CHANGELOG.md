@@ -2,6 +2,12 @@
 
 Registro de cada cambio y arreglo. Lo más reciente arriba.
 
+## 2026-12-04 · Parte 4b (solo local, SIN publicar)
+- Casos reales: Yango (con la foto del brindis), Ullampu (vasos grabados de Navidad, foto y video), COFAR y Alta cocina (bowl globo, sin nombrar al restaurante).
+- Nueva fila "Nuestros envases, en góndola": Del Valle (video y foto) y Valerie & Me.
+- Franja de marcas: muestra el logo si está en `public/images/marcas/logos/` (ver LEEME.txt); si no, el nombre. Se sumó Ullampu.
+- Instagram con fotos nuevas. Se quitó la sección "Cinco pasos, todos a mano".
+
 ## 2026-12-04 · Parte 4 (solo local, SIN publicar)
 - Portada: se quitó el anuncio del vaso fernetero. "El vidrio de Bolivia vuelve a nacer" ahora es un video del soplado (de RAW 4K FOOTAGE).
 - Nueva franja "Empresas que ya trabajaron con nosotros" debajo de la portada: Yango, COFAR, Del Valle, Trato, B&R (`BrandStrip.tsx`; ahí se cargan los logos reales).

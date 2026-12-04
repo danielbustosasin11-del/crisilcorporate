@@ -7,7 +7,7 @@ import { TrackOrder } from "@/components/TrackOrder";
 import { Hero } from "@/components/Hero";
 import { QuickQuote, WhatsAppFab } from "@/components/QuickQuote";
 import { startTracking, track } from "@/lib/track";
-import { StorySection, GlassSteps } from "@/components/StorySection";
+import { StorySection } from "@/components/StorySection";
 import { BrandStrip } from "@/components/BrandStrip";
 import { Reveal } from "@/components/Reveal";
 import { CaseStudy } from "@/components/CaseStudy";
@@ -163,8 +163,7 @@ function Index() {
       {/* 4. Impacto social: video, cifras animadas y pilares */}
       <StorySection />
 
-      {/* 6. Cómo se hace el vidrio e Instagram */}
-      <GlassSteps />
+      {/* 6. Instagram */}
       <InstagramPeek />
 
       <footer className="border-t border-border px-5 py-12 md:px-10">
