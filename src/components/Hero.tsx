@@ -76,17 +76,16 @@ const slides: Slide[] = [
     alt: "Dos copas de vidrio CRISIL brindando frente a las luces de la ciudad",
   },
   {
-    tag: ["Hecho en Cochabamba", "Made in Cochabamba"],
-    title: ["Vidrio que sostiene a 500 familias", "Glass that supports 500 families"],
+    tag: ["Economía circular", "Circular economy"],
+    title: ["El vidrio de Bolivia vuelve a nacer", "Bolivian glass, born again"],
     text: [
-      "80 artesanos y unas 500 familias recolectoras detrás de cada pieza de vidrio 100% reciclado.",
-      "80 artisans and some 500 collector families behind every piece of 100% recycled glass.",
+      "Recuperamos vidrio que iba a la basura y lo convertimos en piezas nuevas, sopladas a mano en Cochabamba. Menos residuos, más trabajo local.",
+      "We recover glass headed for the landfill and turn it into new pieces, hand-blown in Cochabamba. Less waste, more local jobs.",
     ],
-    cta: ["Conocer la historia", "Read our story"],
+    cta: ["Conocer cómo lo hacemos", "See how we do it"],
     href: "#historia",
-    image: "/images/historia/familias.webp",
-    alt: "Equipo y familias de CRISIL compartiendo un almuerzo al aire libre",
-    position: "object-[50%_35%]",
+    image: "/images/historia/reciclado.webp",
+    alt: "Vidrio reciclado seleccionado en la fábrica de CRISIL",
   },
 ];
 
