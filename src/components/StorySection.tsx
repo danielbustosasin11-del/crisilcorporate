@@ -6,7 +6,7 @@ import { CountUp, Reveal } from "@/components/Reveal";
 
 const stats: { to: number; prefix?: string; suffix?: string; es: string; en: string }[] = [
   { to: 80, es: "personas empleadas directamente", en: "people directly employed" },
-  { to: 500, prefix: "~", es: "familias recolectoras apoyadas", en: "collector families supported" },
+  { to: 500, suffix: "+", es: "familias recolectoras con las que trabajamos", en: "collector families we have worked with" },
   { to: 100, suffix: "%", es: "vidrio reciclado", en: "recycled glass" },
   { to: 30, suffix: "+", es: "años soplando vidrio en Bolivia", en: "years blowing glass in Bolivia" },
 ];

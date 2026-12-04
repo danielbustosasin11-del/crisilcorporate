@@ -139,25 +139,25 @@ function Index() {
       {/* 1. Portada: anuncios a pantalla completa */}
       <Hero />
 
+      {/* 6. Catálogo único: regalos, cristalería y envases */}
+      <GiftFlow showAll={showAll} setShowAll={setShowAll} category={category} setCategory={setCategory} products={visibleProducts} chooseProduct={chooseProduct} viewDetails={setDetails} />
+
+      {selected && <Configurator product={selected} step={step} setStep={setStep} form={form} update={update} />}
+
+      {/* 3. Cómo pedir (imágenes que cambian al bajar) */}
+      <ProcessScroll />
+
+      {/* 5. Rastrear pedido */}
+      <TrackOrder />
+
       {/* 1b. Cotización rápida: 3 toques y abre WhatsApp (también para pedir reunión) */}
       <QuickQuote />
 
       {/* 2. ¿Qué buscas crear? (tarjetas con efecto pop, se puede cerrar) */}
       <PathChooser onGifts={() => goTo("#regalos", "vasos")} onPackaging={() => goTo("#regalos", "envases")} nextId="#proceso" />
 
-      {/* 3. Así creamos tu proyecto */}
-      <ProcessScroll />
-
       {/* 4. Impacto social: video, cifras animadas y pilares */}
       <StorySection />
-
-      {/* 5. Rastrear pedido */}
-      <TrackOrder />
-
-      {/* 6. Catálogo único: regalos, cristalería y envases */}
-      <GiftFlow showAll={showAll} setShowAll={setShowAll} category={category} setCategory={setCategory} products={visibleProducts} chooseProduct={chooseProduct} viewDetails={setDetails} />
-
-      {selected && <Configurator product={selected} step={step} setStep={setStep} form={form} update={update} />}
 
       {/* 7. Videos, cómo se hace el vidrio, caso COFAR e Instagram */}
       <VideoReel />

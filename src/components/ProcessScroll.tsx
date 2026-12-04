@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { Check } from "lucide-react";
+import { Check, MessageCircle } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { WHATSAPP } from "@/lib/offers";
 import { useLang } from "@/lib/i18n";
 
 const steps = [
-  { t: "Elige tu producto", te: "Choose your product", d: "Explora el catálogo y selecciona las piezas que quieres regalar o personalizar.", de: "Browse the catalog and pick the pieces you want to gift or customize.", img: "/images/pasos/01-elige.webp", pos: "object-right" },
-  { t: "Personaliza con tu marca", te: "Add your brand", d: "Agrega tu logo o un mensaje y define cómo quieres presentarlo: caja, empaque y detalles.", de: "Add your logo or a message and choose how to present it: box, packaging and details.", img: "/images/pasos/02-personaliza.webp", pos: "object-[75%_50%]" },
-  { t: "Recibe tu propuesta", te: "Get your proposal", d: "Cuéntanos cantidad, fecha y ocasión, y te enviamos una propuesta con precio y plazo de entrega.", de: "Tell us quantity, date and occasion, and we send you a proposal with price and lead time.", img: "/images/pasos/03-propuesta.webp", pos: "object-center" },
-  { t: "Recibe tu pedido", te: "Receive your order", d: "Producimos, empacamos y entregamos tus piezas, y puedes seguir tu pedido con tu código.", de: "We produce, pack and deliver your pieces, and you can track your order with your code.", img: "/images/pasos/04-recibe.webp", pos: "object-[90%_10%]" },
+  { t: "Elige tus piezas", te: "Choose your pieces", d: "Mira los más pedidos o todo el catálogo y elige qué quieres regalar.", de: "Browse the bestsellers or the full catalog and pick what you want to gift.", img: "/images/pasos/01-elige.webp", pos: "object-right" },
+  { t: "Personaliza con tu marca", te: "Add your brand", d: "Envíanos tu logo por WhatsApp. Lo ponemos en el vidrio y, si quieres, también en la caja.", de: "Send us your logo on WhatsApp. We put it on the glass and, if you like, on the box too.", img: "/images/pasos/02-personaliza.webp", pos: "object-[75%_50%]" },
+  { t: "Aprueba tu cotización", te: "Approve your quote", d: "Te enviamos precio, muestra del diseño y fecha de entrega. Confirmas y empezamos.", de: "We send you the price, a design preview and delivery date. You confirm and we start.", img: "/images/pasos/03-propuesta.webp", pos: "object-center" },
+  { t: "Recibe tu pedido", te: "Receive your order", d: "Producimos, empacamos y enviamos a toda Bolivia. Sigues cada etapa con tu código de pedido.", de: "We produce, pack and ship across Bolivia. Follow every stage with your order code.", img: "/images/pasos/04-recibe.webp", pos: "object-[90%_10%]" },
 ];
 
 export function ProcessScroll() {
@@ -35,16 +37,15 @@ export function ProcessScroll() {
       <div className="mx-auto max-w-[1320px]">
         <div className="mb-10 grid gap-6 md:mb-14 md:grid-cols-2">
           <div>
-            <p className="mb-3 text-sm font-semibold text-primary">{tr("Una idea, hecha en vidrio", "An idea, made in glass")}</p>
-            <h2 className="display text-5xl leading-none md:text-6xl">{tr("Así creamos tu proyecto", "How we create your project")}</h2>
+                        <h2 className="display text-5xl leading-none md:text-6xl">{tr("Cómo pedir", "How to order")}</h2>
           </div>
           <p className="max-w-md self-end text-muted-foreground">
-            {tr("Un proceso acompañado de principio a fin, pensado para que elegir sea simple y el resultado sea verdaderamente propio.", "A guided process from start to finish, so choosing is simple and the result is truly yours.")}
+            {tr("Cuatro pasos, todo por WhatsApp. Te acompañamos desde la idea hasta la entrega.", "Four steps, all on WhatsApp. We guide you from idea to delivery.")}
           </p>
         </div>
 
         <div className="md:grid md:grid-cols-2 md:items-start md:gap-16">
-          <div className="sticky top-3 z-10 h-[42svh] overflow-hidden bg-secondary/40 md:order-2 md:top-10 md:h-[75vh]">
+          <div className="sticky top-3 z-10 h-[42svh] overflow-hidden rounded-3xl bg-secondary/40 md:order-2 md:top-10 md:h-[75vh]">
             {steps.map((s, i) => (
               <img
                 key={s.t}
@@ -80,6 +81,7 @@ export function ProcessScroll() {
                   i === active ? "translate-y-0 opacity-100" : "translate-y-5 opacity-25"
                 }`}
               >
+                <p className="mb-3 text-sm font-semibold text-[#4f9d8b]">{tr("Paso", "Step")} {i + 1} {tr("de", "of")} {steps.length}</p>
                 <h3 className="display mb-4 text-4xl md:text-5xl">{en ? te : t}</h3>
                 <p className="mx-auto max-w-sm text-lg leading-8 text-muted-foreground">{en ? de : d}</p>
               </article>
@@ -87,8 +89,13 @@ export function ProcessScroll() {
           </div>
         </div>
 
-        <div className="mt-7 inline-flex items-center gap-2 border border-secondary bg-secondary/35 px-4 py-2 text-xs font-semibold text-primary">
-          <Check size={14} /> {tr("Pedido corporativo mínimo: 25 unidades", "Minimum corporate order: 25 units")}
+        <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+          <a href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola, quisiera hacer un pedido con el logo de mi empresa. Producto y cantidad: ")}`} target="_blank" rel="noopener noreferrer" data-track="Cómo pedir" className={buttonVariants({ size: "lg" })}>
+            <MessageCircle size={18} /> {tr("Empezar mi pedido", "Start my order")}
+          </a>
+          <span className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground">
+            <Check size={16} className="text-[#4f9d8b]" /> {tr("Pedido corporativo mínimo: 25 unidades", "Minimum corporate order: 25 units")}
+          </span>
         </div>
       </div>
     </section>

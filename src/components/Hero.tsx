@@ -79,8 +79,8 @@ const slides: Slide[] = [
     tag: ["Economía circular", "Circular economy"],
     title: ["El vidrio de Bolivia vuelve a nacer", "Bolivian glass, born again"],
     text: [
-      "Recuperamos vidrio que iba a la basura y lo convertimos en piezas nuevas, sopladas a mano en Cochabamba. Menos residuos, más trabajo local.",
-      "We recover glass headed for the landfill and turn it into new pieces, hand-blown in Cochabamba. Less waste, more local jobs.",
+      "Le damos una segunda vida al vidrio de todo el país: lo reciclamos y lo soplamos a mano en Cochabamba, creando trabajo local en cada pieza.",
+      "We give glass from across the country a second life: we recycle it and hand-blow it in Cochabamba, creating local jobs with every piece.",
     ],
     cta: ["Conocer cómo lo hacemos", "See how we do it"],
     href: "#historia",

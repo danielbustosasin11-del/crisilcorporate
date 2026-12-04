@@ -15,13 +15,13 @@ export function TrackOrder() {
   }
 
   return (
-    <section id="tracking" className="px-5 py-16 md:px-10 md:py-24 bg-primary text-primary-foreground">
-      <div className="mx-auto max-w-[1320px]">
+    <section id="tracking" className="scroll-mt-4 px-5 pb-20 md:px-10 md:pb-28">
+      <div className="mx-auto max-w-[1320px] rounded-3xl bg-[linear-gradient(160deg,#1b3a6b,#0b2150)] p-7 text-primary-foreground md:p-14">
         <div className="grid md:grid-cols-2 gap-10 items-center">
           {/* Left: copy */}
           <div>
             <p className="mb-3 text-sm font-semibold text-primary-foreground/60">
-              {t("Seguimiento en tiempo real", "Real-time tracking")}
+              {t("¿Ya hiciste tu pedido?", "Already ordered?")}
             </p>
             <h2 className="display text-4xl leading-tight md:text-5xl mb-4">
               {t("Rastrea tu pedido", "Track your order")}

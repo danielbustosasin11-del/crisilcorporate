@@ -2,6 +2,12 @@
 
 Registro de cada cambio y arreglo. Lo más reciente arriba.
 
+## 2026-12-04 · Parte 3 (solo local, SIN publicar)
+- "Cómo pedir": 4 pasos claros (elige, personaliza, aprueba, recibe) con las imágenes que cambian al bajar, "Paso X de 4" y botón "Empezar mi pedido".
+- Rastreo de pedido en una tarjeta pegada a "Cómo pedir".
+- Nuevo orden: Portada → Los más pedidos → Cómo pedir → Rastreo → Cotización rápida → ¿Qué buscas crear? → Historia → Videos → Cómo hacemos el vidrio → COFAR → Instagram.
+- Portada: anuncio de economía circular sin mencionar basura. Historia: "500+ familias recolectoras con las que trabajamos".
+
 ## 2026-12-04 · Parte 2 (solo local, SIN publicar)
 - Portada a pantalla completa con 5 anuncios que rotan: Yango, kits de regalo, vaso fernetero, precio mayorista y 500 familias.
 - Catálogo corto "Los más pedidos" (fernetero, copa con tu logo, mate, vaso globo, floreros y frasco FR). Botón "Ver todo el catálogo" para abrir el resto. Se cambian en `bestsellers` dentro de `src/lib/catalog.ts`.
