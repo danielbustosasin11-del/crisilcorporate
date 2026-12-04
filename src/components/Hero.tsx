@@ -25,6 +25,19 @@ const wa = (msg: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent
 
 const slides: Slide[] = [
   {
+    tag: ["Piezas de autor", "Signature pieces"],
+    title: ["Vidrio soplado a mano para tu mesa", "Hand-blown glass for your table"],
+    text: [
+      "Bowls, copas y vasos únicos para restaurantes, chefs y hoteles. Cada pieza se sopla a mano en Cochabamba.",
+      "Unique bowls, goblets and glasses for restaurants, chefs and hotels. Every piece is hand-blown in Cochabamba.",
+    ],
+    cta: ["Cotizar para mi restaurante", "Quote for my restaurant"],
+    href: wa("Hola, tengo un restaurante u hotel y quisiera cotizar piezas de vidrio soplado como el bowl globo. Nombre y cantidad: "),
+    image: "/images/casos/portada-bowl.webp",
+    mobileImage: "/images/casos/portada-bowl-movil.webp",
+    alt: "Bowl globo de vidrio soplado a mano con un plato de alta cocina servido",
+  },
+  {
     tag: ["Caso real · Yango", "Real case · Yango"],
     title: ["Tu logo en cada brindis", "Your logo in every toast"],
     text: [
@@ -36,6 +49,19 @@ const slides: Slide[] = [
     image: "/images/yango/copas-barra.webp",
     alt: "Copas de vidrio con el logo de Yango servidas sobre una barra de madera",
     position: "object-[50%_55%]",
+  },
+  {
+    tag: ["Mayoristas y envases", "Wholesale and jars"],
+    title: ["Producción por volumen, precio de fábrica", "Volume production, factory prices"],
+    text: [
+      "Vasos, copas, jarras y frascos directo de nuestra planta, con stock y envíos a toda Bolivia. Más volumen, mejor precio.",
+      "Glasses, goblets, pitchers and jars straight from our plant, in stock and shipped across Bolivia. More volume, better price.",
+    ],
+    cta: ["Pedir precio mayorista", "Get wholesale price"],
+    href: wa("Hola, quisiera el precio de fábrica para mayoristas. Producto y cantidad: "),
+    image: "/videos/fabrica.webp",
+    video: "/videos/fabrica.mp4",
+    alt: "Equipo de la planta de CRISIL trabajando junto al horno de vidrio",
   },
   {
     tag: ["Regalos corporativos · Fin de año", "Corporate gifts · Year-end"],
@@ -50,18 +76,6 @@ const slides: Slide[] = [
     mobileImage: "/images/navidad/kit-regalos-movil.webp",
     alt: "Vasos, floreros y frascos de vidrio CRISIL junto a cajas y bolsas de regalo con un logo",
     position: "object-[70%_50%]",
-  },
-  {
-    tag: ["Mayoristas", "Wholesale"],
-    title: ["Precio de fábrica, sin intermediarios", "Factory prices, no middlemen"],
-    text: [
-      "Vasos, copas, jarras y frascos con stock y envíos a toda Bolivia. Más volumen, mejor precio.",
-      "Glasses, goblets, pitchers and jars in stock, shipped across Bolivia. More volume, better price.",
-    ],
-    cta: ["Pedir precio mayorista", "Get wholesale price"],
-    href: wa("Hola, quisiera el precio de fábrica para mayoristas. Producto y cantidad: "),
-    image: "/images/historia/brindis.webp",
-    alt: "Dos copas de vidrio CRISIL brindando frente a las luces de la ciudad",
   },
   {
     tag: ["Economía circular", "Circular economy"],

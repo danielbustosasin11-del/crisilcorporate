@@ -121,3 +121,7 @@ Registro de cada cambio y arreglo. Lo más reciente arriba.
 
 ## Parte 5 — Toque navideño
 - Logo de CRISIL con gorro y barba de Papá Noel (componente `SantaLogo`) en el encabezado y en el pie. Para quitarlo después de Navidad, volver a poner la imagen normal del logo en `index.tsx`.
+
+## Parte 5b — Portada y logo solo con gorro
+- Logo con gorro de Papá Noel, sin barba.
+- Portada con 5 anuncios, en este orden: 1) Piezas de autor (bowl de restaurante), 2) Yango (logo en cada brindis), 3) Mayoristas y envases (video de la planta, producción por volumen), 4) Kits de regalo, 5) Economía circular.
