@@ -15,6 +15,8 @@ type Slide = {
   href: string;
   image: string;
   mobileImage?: string;
+  // Video corto sin sonido; `image` se usa como portada mientras carga
+  video?: string;
   alt: string;
   position?: string;
 };
@@ -50,20 +52,6 @@ const slides: Slide[] = [
     position: "object-[70%_50%]",
   },
   {
-    tag: ["El más pedido", "Bestseller"],
-    title: ["Vaso fernetero en su caja", "Fernet glass in its gift box"],
-    text: [
-      "Nuestro vaso de fernet soplado a mano, con tu logo en el vaso y en la caja.",
-      "Our hand-blown fernet glass, with your logo on the glass and the box.",
-    ],
-    cta: ["Cotizar fernetero", "Quote fernet glass"],
-    href: wa("Hola, quisiera cotizar el vaso fernetero con caja (con o sin logo). Cantidad: "),
-    image: "/images/navidad/fernetglass-regalo.webp",
-    mobileImage: "/images/navidad/fernetglass-regalo-movil.webp",
-    alt: "Vaso fernetero de vidrio CRISIL junto a su caja de regalo",
-    position: "object-[70%_50%]",
-  },
-  {
     tag: ["Mayoristas", "Wholesale"],
     title: ["Precio de fábrica, sin intermediarios", "Factory prices, no middlemen"],
     text: [
@@ -84,8 +72,10 @@ const slides: Slide[] = [
     ],
     cta: ["Conocer cómo lo hacemos", "See how we do it"],
     href: "#historia",
-    image: "/images/historia/reciclado.webp",
-    alt: "Vidrio reciclado seleccionado en la fábrica de CRISIL",
+    image: "/videos/portada-fuego.webp",
+    video: "/videos/portada-fuego.mp4",
+    alt: "Artesano de CRISIL con vidrio al rojo vivo en la caña de soplado",
+    position: "object-[50%_30%]",
   },
 ];
 
@@ -133,6 +123,19 @@ export function Hero() {
         const external = s.href.startsWith("http");
         return (
           <div key={s.image} aria-hidden={!active} className={`absolute inset-0 transition-opacity duration-1000 ease-out motion-reduce:transition-none ${active ? "z-10 opacity-100" : "z-0 opacity-0"}`}>
+            {s.video ? (
+              <video
+                src={s.video}
+                poster={s.image}
+                muted
+                loop
+                playsInline
+                autoPlay
+                preload={active ? "auto" : "none"}
+                aria-label={s.alt}
+                className={`absolute inset-0 h-full w-full object-cover ${s.position ?? "object-center"}`}
+              />
+            ) : (
             <picture>
               {s.mobileImage && <source media="(max-width: 767px)" srcSet={s.mobileImage} />}
               <img
@@ -143,6 +146,7 @@ export function Hero() {
                 className={`absolute inset-0 h-full w-full object-cover ${s.position ?? "object-center"} transition-transform duration-[8000ms] ease-out motion-reduce:transition-none ${active ? "scale-100" : "scale-[1.04]"}`}
               />
             </picture>
+            )}
             {/* Sombra suave para que el texto se lea sobre cualquier foto */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/35 md:bg-gradient-to-r md:from-black/80 md:via-black/45 md:to-black/5" />
             <div className="relative mx-auto flex h-full max-w-[1400px] items-end px-5 pb-28 md:items-center md:px-10 md:pb-0">

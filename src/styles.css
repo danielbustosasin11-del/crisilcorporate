@@ -68,6 +68,11 @@
 .display { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.005em; text-wrap: balance; }
 .fine-grid { background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 28px 28px; }
 
+.brand-marquee { animation: marquee 28s linear infinite; }
+.brand-marquee:hover { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
 @media (prefers-reduced-motion: reduce) {
+  .brand-marquee { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

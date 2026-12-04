@@ -2,6 +2,13 @@
 
 Registro de cada cambio y arreglo. Lo más reciente arriba.
 
+## 2026-12-04 · Parte 4 (solo local, SIN publicar)
+- Portada: se quitó el anuncio del vaso fernetero. "El vidrio de Bolivia vuelve a nacer" ahora es un video del soplado (de RAW 4K FOOTAGE).
+- Nueva franja "Empresas que ya trabajaron con nosotros" debajo de la portada: Yango, COFAR, Del Valle, Trato, B&R (`BrandStrip.tsx`; ahí se cargan los logos reales).
+- "Casos reales": Yango y COFAR lado a lado, con fotos y botón "Quiero algo así".
+- Videos: los 4 reels de proceso (origen, soplo, calma, manos) reemplazan los 6 clips anteriores.
+- Se quitó "¿Qué estás buscando crear?".
+
 ## 2026-12-04 · Parte 3 (solo local, SIN publicar)
 - "Cómo pedir": 4 pasos claros (elige, personaliza, aprueba, recibe) con las imágenes que cambian al bajar, "Paso X de 4" y botón "Empezar mi pedido".
 - Rastreo de pedido en una tarjeta pegada a "Cómo pedir".

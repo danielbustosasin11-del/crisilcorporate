@@ -8,7 +8,7 @@ import { Hero } from "@/components/Hero";
 import { QuickQuote, WhatsAppFab } from "@/components/QuickQuote";
 import { startTracking, track } from "@/lib/track";
 import { StorySection, GlassSteps } from "@/components/StorySection";
-import { PathChooser } from "@/components/PathChooser";
+import { BrandStrip } from "@/components/BrandStrip";
 import { Reveal } from "@/components/Reveal";
 import { CaseStudy } from "@/components/CaseStudy";
 import { VideoReel } from "@/components/VideoReel";
@@ -139,6 +139,9 @@ function Index() {
       {/* 1. Portada: anuncios a pantalla completa */}
       <Hero />
 
+      {/* 1b. Marcas que trabajan con CRISIL */}
+      <BrandStrip />
+
       {/* 6. Catálogo único: regalos, cristalería y envases */}
       <GiftFlow showAll={showAll} setShowAll={setShowAll} category={category} setCategory={setCategory} products={visibleProducts} chooseProduct={chooseProduct} viewDetails={setDetails} />
 
@@ -150,19 +153,18 @@ function Index() {
       {/* 5. Rastrear pedido */}
       <TrackOrder />
 
+      {/* 4. Pruebas: casos reales y reels */}
+      <CaseStudy />
+      <VideoReel />
+
       {/* 1b. Cotización rápida: 3 toques y abre WhatsApp (también para pedir reunión) */}
       <QuickQuote />
-
-      {/* 2. ¿Qué buscas crear? (tarjetas con efecto pop, se puede cerrar) */}
-      <PathChooser onGifts={() => goTo("#regalos", "vasos")} onPackaging={() => goTo("#regalos", "envases")} nextId="#proceso" />
 
       {/* 4. Impacto social: video, cifras animadas y pilares */}
       <StorySection />
 
-      {/* 7. Videos, cómo se hace el vidrio, caso COFAR e Instagram */}
-      <VideoReel />
+      {/* 6. Cómo se hace el vidrio e Instagram */}
       <GlassSteps />
-      <CaseStudy />
       <InstagramPeek />
 
       <footer className="border-t border-border px-5 py-12 md:px-10">
