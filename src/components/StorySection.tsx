@@ -1,39 +1,68 @@
-import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/lib/i18n";
 import { CountUp, Reveal } from "@/components/Reveal";
 
-// IMPACTO SOCIAL (textos del catálogo CRISIL COLLECTION 3) y CÓMO HACEMOS EL VIDRIO.
+// NUESTRA HISTORIA: quiénes somos, cómo se hace el vidrio, impacto, misión y visión.
+// Los textos vienen de la misión/visión de CRISIL y del catálogo CRISIL COLLECTION 3.
 
-const stats: { to: number; prefix?: string; suffix?: string; es: string; en: string }[] = [
-  { to: 80, es: "personas empleadas directamente", en: "people directly employed" },
-  { to: 500, suffix: "+", es: "familias recolectoras con las que trabajamos", en: "collector families we have worked with" },
-  { to: 100, suffix: "%", es: "vidrio reciclado", en: "recycled glass" },
-  { to: 30, suffix: "+", es: "años soplando vidrio en Bolivia", en: "years blowing glass in Bolivia" },
+type Pair = [string, string];
+
+const facts: { value: string; to?: number; suffix?: string; label: Pair }[] = [
+  { value: "1991", label: ["año en que se fundó CRISIL", "year CRISIL was founded"] },
+  { value: "2001", label: ["empezamos a exportar", "we started exporting"] },
+  { value: "80", to: 80, suffix: "+", label: ["personas con empleo directo", "people directly employed"] },
+  { value: "500", to: 500, suffix: "+", label: ["familias recolectoras con las que trabajamos", "collector families we work with"] },
 ];
 
-const pillars = [
+const process: { image: string; title: Pair; text: Pair }[] = [
+  {
+    image: "/images/historia/proceso-1.webp",
+    title: ["Rotura y lavado", "Breaking and washing"],
+    text: [
+      "El vidrio de los centros de acopio se rompe en trozos pequeños y se lava con agua. Todo el trabajo es a mano.",
+      "Glass from collection centers is broken into small pieces and washed with water. All of it is done by hand.",
+    ],
+  },
+  {
+    image: "/images/historia/proceso-2.webp",
+    title: ["Fundición", "Melting"],
+    text: [
+      "El vidrio se funde hasta volverse una masa viscosa, mientras el equipo alimenta el horno sin parar.",
+      "The glass melts into a viscous mass while the team keeps feeding the furnace.",
+    ],
+  },
+  {
+    image: "/images/historia/proceso-3.webp",
+    title: ["Transformación", "Shaping"],
+    text: [
+      "Del vidrio fundido se sopla y se moldea cada pieza: vasos, jarras, copas y envases. El proceso es manual.",
+      "Each piece is blown and shaped from the molten glass: glasses, pitchers, goblets and jars. The process is manual.",
+    ],
+  },
+  {
+    image: "/images/historia/proceso-5.webp",
+    title: ["Templado y control de calidad", "Tempering and quality control"],
+    text: [
+      "Las piezas pasan por otro horno que les da resistencia y después por un control de calidad riguroso.",
+      "Pieces go through a second furnace that gives them strength, then a strict quality check.",
+    ],
+  },
+];
+
+const commitments: { image: string; title: Pair; text: Pair }[] = [
   {
     image: "/images/historia/reciclado.webp",
-    title: ["Medio ambiente", "Environment"],
+    title: ["Cuidamos el medio ambiente", "We look after the environment"],
     text: [
-      "Trabajamos con vidrio 100% reciclado, que seleccionamos y lavamos a mano. Los hornos funcionan con gas natural local, cuidamos el agua en cada proceso y el vidrio que no sale perfecto vuelve al horno.",
-      "We work with 100% recycled glass, carefully sorted and hand-washed. Our furnaces run on local natural gas, we minimize water use, and any imperfect glass goes back into the kiln.",
+      "Nuestra materia prima es vidrio blanco recuperado, seleccionado y lavado con cuidado. Los hornos funcionan solo con gas natural producido en Bolivia y usamos el mínimo de agua en cada proceso.",
+      "Our raw material is recovered white glass, carefully sorted and washed. Our furnaces run only on natural gas produced in Bolivia, and we use as little water as possible in every process.",
     ],
   },
   {
     image: "/images/historia/artesanos.webp",
-    title: ["Innovación", "Innovation"],
+    title: ["Trabajo y familias", "Work and families"],
     text: [
-      "Exploramos nuevas mezclas, colores y técnicas de decoración para acompañar las tendencias y lo que piden nuestros clientes.",
-      "We constantly explore new blending, coloring and decoration techniques to keep up with trends and our customers' ideas.",
-    ],
-  },
-  {
-    image: "/images/historia/despacho.webp",
-    title: ["Calidad", "Quality"],
-    text: [
-      "Cada pieza se revisa en todas las etapas: desde la materia prima hasta el empaque, el transporte y la atención al cliente.",
-      "Every piece is checked at every stage: from raw materials to packaging, shipping and customer service.",
+      "Damos empleo directo a más de 80 personas y trabajamos con unas 500 familias de bajos ingresos de la región: recolectores de vidrio y papel, revendedores y otros. Capacitamos a nuestros artesanos, cuidamos la seguridad industrial y todos tienen seguro contra accidentes. También gestionamos un seguro de salud completo para ellos y sus familias.",
+      "We directly employ more than 80 people and work with about 500 low-income families in the region: glass and paper collectors, resellers and others. We train our artisans, look after industrial safety, and everyone has accident insurance. We also work to get full health coverage for them and their families.",
     ],
   },
 ];
@@ -41,139 +70,89 @@ const pillars = [
 export function StorySection() {
   const { lang, t } = useLang();
   const L = lang === "en" ? 1 : 0;
-  const scroller = useRef<HTMLDivElement>(null);
-  const [slide, setSlide] = useState(0);
-
-  // En celular los pilares se deslizan de lado; los puntos marcan cuál se está viendo
-  const onScroll = () => {
-    const el = scroller.current;
-    if (!el) return;
-    const w = el.firstElementChild?.clientWidth ?? 1;
-    setSlide(Math.round(el.scrollLeft / (w + 16)));
-  };
 
   return (
     <section id="historia" className="scroll-mt-4 bg-background px-5 py-20 md:px-10 md:py-28">
-      <div className="mx-auto max-w-[1320px]">
+      <div className="mx-auto max-w-[1200px]">
         <Reveal>
-          <p className="mb-3 text-sm font-semibold text-primary">{t("Diario de impacto social", "Social impact journal")}</p>
           <h2 className="display max-w-4xl text-5xl leading-none md:text-6xl">{t("Hecho a mano en Cochabamba, con vidrio 100% reciclado", "Handmade in Cochabamba, from 100% recycled glass")}</h2>
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
+            {t(
+              "CRISIL es una empresa social que opera en Cochabamba, Bolivia. Hacemos cristalería de mesa con vidrio reciclado. Nos fundamos en 1991 y empezamos a exportar en 2001.",
+              "CRISIL is a social enterprise based in Cochabamba, Bolivia. We make tableware from recycled glass. We were founded in 1991 and started exporting in 2001.",
+            )}
+          </p>
         </Reveal>
 
-        <Reveal className="relative mt-10 overflow-hidden" delay={100}>
+        <Reveal className="relative mt-10 overflow-hidden rounded-3xl" delay={100}>
           <video src="/videos/fabrica.mp4" poster="/videos/fabrica.webp" autoPlay muted loop playsInline preload="metadata" aria-label={t("Artesanos trabajando en la fábrica de CRISIL", "Artisans at work in the CRISIL factory")} className="aspect-[16/9] w-full object-cover object-center md:aspect-[21/9]" />
         </Reveal>
 
-        <div className="mt-px grid grid-cols-2 gap-px bg-border md:grid-cols-4">
-          {stats.map((s, i) => (
-            <Reveal key={s.es} delay={i * 120} className="bg-card p-6 md:p-8">
-              <p className="display text-5xl tabular-nums text-primary md:text-6xl">
-                <CountUp to={s.to} prefix={s.prefix} suffix={s.suffix} />
+        <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-border md:grid-cols-4">
+          {facts.map((f, i) => (
+            <Reveal key={f.value} delay={i * 120} className="bg-card p-6 md:p-8">
+              <p className="display text-5xl tabular-nums text-primary [font-variant-numeric:lining-nums_tabular-nums] md:text-6xl">
+                {f.to ? <CountUp to={f.to} suffix={f.suffix} /> : f.value}
               </p>
-              <p className="mt-2 text-sm text-muted-foreground">{lang === "en" ? s.en : s.es}</p>
+              <p className="mt-2 text-sm text-muted-foreground">{f.label[L]}</p>
             </Reveal>
           ))}
         </div>
 
-        {/* Pilares: deslizables en celular, 3 columnas en computadora */}
-        <div ref={scroller} onScroll={onScroll} className="-mx-5 mt-16 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-10 md:overflow-visible md:px-0">
-          {pillars.map((d, i) => (
-            <Reveal key={d.image} delay={i * 150} className="w-[82vw] shrink-0 snap-center md:w-auto">
-              <article>
-                <div className="aspect-[4/5] overflow-hidden bg-muted">
-                  <img src={d.image} alt={d.title[L]} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 hover:scale-105" />
-                </div>
-                <h3 className="display mt-5 text-3xl">{d.title[L]}</h3>
-                <p className="mt-3 text-sm leading-7 text-muted-foreground">{d.text[L]}</p>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-        <div className="mt-4 flex justify-center gap-1.5 md:hidden" aria-hidden>
-          {pillars.map((p, i) => (
-            <span key={p.image} className={`h-1.5 rounded-full bg-primary transition-all ${i === slide ? "w-6" : "w-1.5 opacity-30"}`} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const steps = [
-  ["Preparar el vidrio", "Preparing the glass", "El vidrio de los centros de acopio se rompe en trozos pequeños y se lava a mano.", "Glass from collection centers is broken into small pieces and washed by hand."],
-  ["Fundir", "Melting", "Se calienta a 1200 °C hasta volverse una masa viscosa.", "It is heated to 1200 °C until it melts into a viscous mass."],
-  ["Soplar", "Blowing", "Con la caña de soplado, los artesanos forman vasos, jarras y floreros.", "With a blowpipe, artisans shape glasses, pitchers and vases."],
-  ["Dar forma", "Forming", "El tallo, el pie de una copa o el asa de una jarra se forman a mano.", "The stem and foot of a goblet or the handle of a pitcher are shaped by hand."],
-  ["Templar y revisar", "Tempering & QC", "Las piezas se enfrían lentamente, pasan control de calidad y se empacan.", "Pieces cool slowly, pass quality control and are carefully packed."],
-];
-
-// Cinco pasos: la imagen queda fija y se funde con la siguiente a medida que se baja.
-export function GlassSteps() {
-  const { lang, t } = useLang();
-  const en = lang === "en";
-  const [active, setActive] = useState(0);
-  const refs = useRef<(HTMLElement | null)[]>([]);
-
-  useEffect(() => {
-    const isDesktop = window.matchMedia("(min-width: 768px)").matches;
-    const obs = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset["i"]));
-        }),
-      { rootMargin: isDesktop ? "-45% 0px -45% 0px" : "-62% 0px -28% 0px" },
-    );
-    refs.current.forEach((el) => el && obs.observe(el));
-    return () => obs.disconnect();
-  }, []);
-
-  return (
-    <section id="como-se-hace" className="scroll-mt-4 bg-primary px-5 py-20 text-primary-foreground md:px-10 md:py-28">
-      <div className="mx-auto max-w-[1320px]">
-        <Reveal>
-          <p className="mb-3 text-sm font-semibold text-secondary">{t("Cómo hacemos el vidrio", "The making of glass")}</p>
-          <h2 className="display text-5xl leading-none md:text-6xl">{t("Cinco pasos, todos a mano", "Five steps, all by hand")}</h2>
+        {/* Cómo se hace: cuatro pasos en orden */}
+        <Reveal className="mt-20 md:mt-28">
+          <h3 className="display text-4xl leading-none md:text-5xl">{t("Cómo se hace cada pieza", "How every piece is made")}</h3>
         </Reveal>
-
-        <div className="mt-10 md:grid md:grid-cols-2 md:items-start md:gap-16">
-          <div className="sticky top-3 z-10 h-[46svh] overflow-hidden bg-black md:order-2 md:top-10 md:h-[80vh]">
-            {steps.map((s, i) => (
-              <img
-                key={s[0]}
-                src={`/images/historia/proceso-${i + 1}.webp`}
-                alt={en ? s[1] : s[0]}
-                loading={i === 0 ? "eager" : "lazy"}
-                className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform,filter] duration-[1400ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
-                  i === active ? "scale-100 opacity-100 blur-0" : i < active ? "scale-[1.06] opacity-0 blur-sm" : "scale-[1.02] opacity-0"
-                }`}
-              />
-            ))}
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-5">
-              <p className="text-sm font-semibold text-secondary">
-                {t("Paso", "Step")} {active + 1} / {steps.length}
-              </p>
-              <p className="display mt-1 text-2xl">{en ? steps[active]?.[1] : steps[active]?.[0]}</p>
-            </div>
-          </div>
-
-          <div className="md:order-1">
-            {steps.map((s, i) => (
-              <article
-                key={s[0]}
-                data-i={i}
-                ref={(el) => {
-                  refs.current[i] = el;
-                }}
-                className={`flex min-h-[58svh] flex-col justify-center border-b border-primary-foreground/15 py-10 transition-all duration-700 ease-out last:border-0 md:min-h-[80vh] ${
-                  i === active ? "translate-y-0 opacity-100" : "translate-y-4 opacity-25"
-                }`}
-              >
-                <p className="text-xs font-bold text-secondary">0{i + 1}</p>
-                <h3 className="display mt-2 text-4xl md:text-5xl">{en ? s[1] : s[0]}</h3>
-                <p className="mt-4 max-w-md text-lg leading-8 text-primary-foreground/75">{en ? s[3] : s[2]}</p>
+        <div className="-mx-5 mt-8 flex scroll-pl-5 snap-x gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:px-0">
+          {process.map((s, i) => (
+            <Reveal key={s.image} delay={i * 120} className="w-[68vw] shrink-0 snap-start sm:w-[44vw] md:w-auto">
+              <article>
+                <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-muted">
+                  <img src={s.image} alt={s.title[L]} loading="lazy" className="h-full w-full object-cover" />
+                </div>
+                <p className="mt-4 text-sm font-semibold text-[#4f9d8b]">{t("Paso", "Step")} {i + 1}</p>
+                <h4 className="display mt-1 text-2xl leading-tight">{s.title[L]}</h4>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{s.text[L]}</p>
               </article>
-            ))}
-          </div>
+            </Reveal>
+          ))}
+        </div>
+
+        {/* Compromisos */}
+        <div className="mt-20 grid gap-12 md:mt-28 md:grid-cols-2 md:gap-14">
+          {commitments.map((c, i) => (
+            <Reveal key={c.image} delay={i * 150}>
+              <article>
+                <div className="aspect-[4/3] overflow-hidden rounded-3xl bg-muted">
+                  <img src={c.image} alt={c.title[L]} loading="lazy" className="h-full w-full object-cover object-[50%_35%]" />
+                </div>
+                <h3 className="display mt-6 text-3xl leading-tight md:text-4xl">{c.title[L]}</h3>
+                <p className="mt-3 max-w-xl leading-7 text-muted-foreground">{c.text[L]}</p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+
+        {/* Misión y visión */}
+        <div className="mt-20 grid gap-10 border-t border-border pt-12 md:mt-28 md:grid-cols-2 md:gap-14">
+          <Reveal>
+            <h3 className="display text-3xl md:text-4xl">{t("Misión", "Mission")}</h3>
+            <p className="mt-4 max-w-xl leading-7 text-muted-foreground">
+              {t(
+                "Fabricar cristalería de mesa de forma artesanal y ecológica para el mercado nacional e internacional, con materia prima reciclada y con mano de obra calificada que formamos nosotros. Garantizamos su estabilidad laboral, sin distinción de género ni clase social, y entregamos productos de excelente calidad.",
+                "To craft tableware by hand and with care for the planet, for national and international markets, using recycled raw material and a skilled workforce we train ourselves. We guarantee their job stability, regardless of gender or social class, and deliver excellent quality products.",
+              )}
+            </p>
+          </Reveal>
+          <Reveal delay={150}>
+            <h3 className="display text-3xl md:text-4xl">{t("Visión", "Vision")}</h3>
+            <p className="mt-4 max-w-xl leading-7 text-muted-foreground">
+              {t(
+                "Ser líderes en el mercado nacional popular con cristalería de mesa de buena calidad, y participar en el mercado internacional con cristalería de clase reconocida.",
+                "To lead the national mass market with good-quality tableware, and to take part in the international market with tableware of recognized class.",
+              )}
+            </p>
+          </Reveal>
         </div>
       </div>
     </section>

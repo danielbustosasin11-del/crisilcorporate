@@ -125,3 +125,10 @@ Registro de cada cambio y arreglo. Lo más reciente arriba.
 ## Parte 5b — Portada y logo solo con gorro
 - Logo con gorro de Papá Noel, sin barba.
 - Portada con 5 anuncios, en este orden: 1) Piezas de autor (bowl de restaurante), 2) Yango (logo en cada brindis), 3) Mayoristas y envases (video de la planta, producción por volumen), 4) Kits de regalo, 5) Economía circular.
+
+## Parte 6 — Nuestra historia
+- Sección rehecha con la historia de CRISIL: empresa social, fundada en 1991, exporta desde 2001.
+- Cifras: 1991, 2001, 80+ personas, 500+ familias.
+- "Cómo se hace cada pieza": 4 pasos (rotura y lavado, fundición, transformación, templado y control de calidad).
+- Compromisos: medio ambiente y trabajo y familias. Misión y visión al final.
+- Textos del caso de restaurante sin afirmar el modelo del bowl.
