@@ -1,3 +1,4 @@
+import { SantaLogo } from "@/components/SantaLogo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, ChevronDown, Menu, Send, Sparkles, X } from "lucide-react";
@@ -103,7 +104,7 @@ function Index() {
       <header className="absolute inset-x-0 top-0 z-30 text-white">
         <div className="mx-auto flex h-[72px] max-w-[1400px] items-center justify-between gap-3 px-5 md:h-24 md:px-10">
           <a href="#inicio" className="flex items-center gap-2.5">
-            <img src={logoAsset.url} alt="" className="h-10 w-10 object-contain" />
+            <SantaLogo className="h-14 w-14 md:h-16 md:w-16" />
             <span className="text-xl font-bold tracking-[0.18em]">CRISIL</span>
           </a>
           <nav className="hidden items-center gap-8 text-sm font-semibold text-white/85 lg:flex">
@@ -170,7 +171,7 @@ function Index() {
         <div className="mx-auto flex max-w-[1320px] flex-col justify-between gap-8 md:flex-row">
           <div>
             <div className="flex items-center gap-3">
-              <img src={logoAsset.url} alt="CRISIL" className="h-12 w-12 object-contain" />
+              <SantaLogo alt="CRISIL" className="h-14 w-14" />
               <p className="text-2xl font-bold tracking-[0.18em] text-primary">CRISIL</p>
             </div>
             <p className="mt-3 text-sm text-muted-foreground">{t("Vidrio artesanal boliviano para empresas y marcas.", "Handcrafted Bolivian glass for companies and brands.")}</p>

@@ -118,3 +118,6 @@ Registro de cada cambio y arreglo. Lo más reciente arriba.
 - "Casos reales": las 4 tarjetas ahora entran en una sola fila en computadora (en celular se deslizan de lado), más chicas y con textos más cortos.
 - "Nuestros envases, en uso" (antes "en góndola"): Del Valle (video), Trato (3 fotos que cambian solas) y Valerie & Me.
 - Logos reales en la franja de marcas: Yango, COFAR, Del Valle, Trato, Hipermaxi e Illampu (nombre corregido, antes "Ullampu").
+
+## Parte 5 — Toque navideño
+- Logo de CRISIL con gorro y barba de Papá Noel (componente `SantaLogo`) en el encabezado y en el pie. Para quitarlo después de Navidad, volver a poner la imagen normal del logo en `index.tsx`.
