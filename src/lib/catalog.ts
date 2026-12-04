@@ -1446,8 +1446,8 @@ const corporateGifts: Product = {
   code: "KIT + LOGO",
   description: "Kits de regalo para tu equipo o tus clientes: vidrio soplado a mano con tu logo, en caja de regalo.",
   descriptionEn: "Gift kits for your team or clients: hand-blown glass with your logo, in a gift box.",
-  image: "/images/navidad/kit-regalos.webp",
-  gallery: ["/images/navidad/kit-regalos.webp", "/images/regalos-fernetera.jpg"],
+  image: "/images/productos/regalos-corporativos.webp",
+  gallery: ["/images/productos/regalos-corporativos.webp", "/images/regalos-fernetera.jpg"],
   customizationAvailable: true,
   minimumOrder: 25,
   featured: true,
@@ -1462,7 +1462,5 @@ export const bestsellers: Product[] = [
   corporateGifts,
   byId("bv-sp"),
   byId("envase-fr13") && { ...byId("envase-fr13")!, gallery: ["/images/envases/fr13-vacio.webp", "/images/envases/fr13-lleno.webp"], fit: "contain" as const },
-  byId("jf"),
   byId("jch"),
-  byId("mix-rio"),
 ].filter(Boolean) as Product[];
