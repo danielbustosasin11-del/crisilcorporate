@@ -1401,8 +1401,10 @@ export const products: Product[] = [
         "Heights from 7 to 38 cm",
         "Capacities from 70 to 2850 ml"
     ],
-    image: "/images/productos/florero-fn.webp",
+    image: "/images/productos/floreros-lujo-1.webp",
     gallery: [
+        "/images/productos/floreros-lujo-1.webp",
+        "/images/productos/floreros-lujo-2.webp",
         "/images/productos/florero-fn.webp",
         "/images/productos/florero-fn-2.webp",
         "/images/productos/floreros.webp",

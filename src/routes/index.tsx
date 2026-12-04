@@ -12,6 +12,7 @@ import { StorySection } from "@/components/StorySection";
 import { BrandStrip } from "@/components/BrandStrip";
 import { Reveal } from "@/components/Reveal";
 import { CaseStudy } from "@/components/CaseStudy";
+import { Collection } from "@/components/Collection";
 import { VideoReel } from "@/components/VideoReel";
 import { InstagramPeek, INSTAGRAM_USER } from "@/components/InstagramPeek";
 import { bestsellers, categories, products, packagingProducts, type Product } from "@/lib/catalog";
@@ -145,6 +146,8 @@ function Index() {
 
       {/* 6. Catálogo único: regalos, cristalería y envases */}
       <GiftFlow showAll={showAll} setShowAll={setShowAll} category={category} setCategory={setCategory} products={visibleProducts} chooseProduct={chooseProduct} viewDetails={setDetails} />
+
+      <Collection />
 
       {selected && <Configurator product={selected} step={step} setStep={setStep} form={form} update={update} />}
 

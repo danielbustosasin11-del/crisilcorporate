@@ -132,3 +132,8 @@ Registro de cada cambio y arreglo. Lo más reciente arriba.
 - "Cómo se hace cada pieza": 4 pasos (rotura y lavado, fundición, transformación, templado y control de calidad).
 - Compromisos: medio ambiente y trabajo y familias. Misión y visión al final.
 - Textos del caso de restaurante sin afirmar el modelo del bowl.
+
+## Parte 7 — Floreros de colección y jarras
+- Nueva sección "Floreros de colección" (una sola card con 5 fotos) y fila de "Jarras" con botón Cotizar por WhatsApp (src/components/Collection.tsx).
+- 2 fotos nuevas de floreros; se retiró la etiqueta roja de una de ellas.
+- La card "Colección de Floreros" del catálogo ahora abre con las fotos nuevas.

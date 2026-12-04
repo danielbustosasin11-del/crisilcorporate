@@ -67,7 +67,7 @@ const shelf: { media: Media[]; brand: string; text: [string, string] }[] = [
 ];
 
 // Carrusel de fotos/videos: cambia solo cada 4,5 s o con las flechas.
-function MediaCarousel({ media, name, className = "" }: { media: Media[]; name: string; className?: string }) {
+export function MediaCarousel({ media, name, className = "" }: { media: Media[]; name: string; className?: string }) {
   const { t } = useLang();
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
