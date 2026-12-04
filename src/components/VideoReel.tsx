@@ -49,7 +49,7 @@ export function VideoReel() {
   return (
     <section id="videos" className="scroll-mt-4 bg-background px-5 py-20 md:px-10 md:py-28">
       <div className="mx-auto max-w-[1320px]">
-        <p className="mb-3 text-xs font-bold uppercase text-primary">{t("CRISIL en video", "CRISIL on video")}</p>
+        <p className="mb-3 text-sm font-semibold text-primary">{t("CRISIL en video", "CRISIL on video")}</p>
         <h2 className="display text-5xl leading-none md:text-6xl">{t("Así trabajamos todos los días", "How we work every day")}</h2>
         <div className="-mx-5 mt-10 flex snap-x gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-6 md:overflow-visible md:px-0">
           {videos.map((v) => (

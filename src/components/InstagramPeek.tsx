@@ -1,5 +1,6 @@
 import { Instagram } from "lucide-react";
 import { useLang } from "@/lib/i18n";
+import { buttonVariants } from "@/components/ui/button";
 
 // ADELANTO DE INSTAGRAM: fotos fijas que llevan al perfil. Para cambiarlas, editar `posts`.
 // (No es el feed en vivo: mostrarlo en vivo requiere conectar la cuenta de Instagram a una API.)
@@ -21,11 +22,11 @@ export function InstagramPeek() {
       <div className="mx-auto max-w-[1320px]">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="mb-3 text-xs font-bold uppercase text-primary">{t("Síguenos", "Follow us")}</p>
+            <p className="mb-3 text-sm font-semibold text-primary">{t("Síguenos", "Follow us")}</p>
             <h2 className="display text-5xl leading-none md:text-6xl">@{INSTAGRAM_USER}</h2>
             <p className="mt-4 max-w-lg text-muted-foreground">{t("Lanzamientos, pedidos especiales y el día a día de la fábrica.", "Launches, special orders and everyday life at the factory.")}</p>
           </div>
-          <a href={PROFILE} target="_blank" rel="noopener noreferrer" className="inline-flex w-fit items-center gap-2 bg-primary px-6 py-4 text-xs font-bold uppercase text-primary-foreground hover:opacity-90">
+          <a href={PROFILE} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "outline", size: "lg", className: "w-fit" })}>
             <Instagram size={16} /> {t("Ver en Instagram", "View on Instagram")}
           </a>
         </div>
@@ -40,7 +41,7 @@ export function InstagramPeek() {
           ))}
           <a href={PROFILE} target="_blank" rel="noopener noreferrer" className="flex aspect-square flex-col items-center justify-center gap-2 bg-primary p-3 text-center text-primary-foreground hover:opacity-90">
             <Instagram size={28} />
-            <span className="text-xs font-bold uppercase">{t("Ver más", "See more")}</span>
+            <span className="text-sm font-semibold">{t("Ver más", "See more")}</span>
           </a>
         </div>
       </div>

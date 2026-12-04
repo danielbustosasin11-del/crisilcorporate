@@ -4,6 +4,11 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Tipografías de la marca, guardadas en la propia página */
+@font-face { font-family: "Manrope"; src: url("/fonts/manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("/fonts/cormorant-500.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("/fonts/cormorant-600.woff2") format("woff2"); font-weight: 600 700; font-display: swap; }
+
 @theme inline {
   --font-sans: "Manrope", sans-serif;
   --font-display: "Cormorant Garamond", serif;
@@ -30,20 +35,20 @@
 }
 
 :root {
-  --radius: 0.25rem;
-  --background: oklch(0.982 0.008 86);
+  --radius: 0.75rem;
+  --background: oklch(0.985 0.003 175);
   --foreground: oklch(0.195 0.015 255);
-  --card: oklch(0.995 0.004 85);
+  --card: oklch(0.998 0.001 175);
   --card-foreground: oklch(0.195 0.015 255);
   --primary: oklch(0.273 0.112 256);
   --primary-foreground: oklch(0.985 0.006 85);
   --secondary: oklch(0.885 0.042 256);
   --secondary-foreground: oklch(0.273 0.112 256);
-  --muted: oklch(0.945 0.012 85);
+  --muted: oklch(0.955 0.009 175);
   --muted-foreground: oklch(0.48 0.025 255);
   --accent: oklch(0.855 0.07 166);
   --accent-foreground: oklch(0.21 0.06 175);
-  --border: oklch(0.875 0.014 255);
+  --border: oklch(0.9 0.012 200);
   --input: oklch(0.875 0.014 255);
   --ring: oklch(0.273 0.112 256);
   --navy-soft: oklch(0.35 0.09 253);
@@ -60,7 +65,7 @@
 
 @keyframes reveal { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 .reveal { animation: reveal .65s ease-out both; }
-.display { font-family: var(--font-display); }
+.display { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.005em; text-wrap: balance; }
 .fine-grid { background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 28px 28px; }
 
 @media (prefers-reduced-motion: reduce) {

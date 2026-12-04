@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Search } from "lucide-react";
 import { useLang } from "@/lib/i18n";
+import { buttonVariants } from "@/components/ui/button";
 
 export function TrackOrder() {
   const [code, setCode] = useState("");
@@ -19,7 +20,7 @@ export function TrackOrder() {
         <div className="grid md:grid-cols-2 gap-10 items-center">
           {/* Left: copy */}
           <div>
-            <p className="mb-3 text-xs font-bold uppercase tracking-widest text-primary-foreground/60">
+            <p className="mb-3 text-sm font-semibold text-primary-foreground/60">
               {t("Seguimiento en tiempo real", "Real-time tracking")}
             </p>
             <h2 className="display text-4xl leading-tight md:text-5xl mb-4">
@@ -36,21 +37,21 @@ export function TrackOrder() {
               <div className="relative flex-1">
                 <Search
                   size={16}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-primary-foreground/40"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-primary-foreground/40"
                 />
                 <input
                   type="text"
                   value={code}
                   onChange={(e) => setCode(e.target.value)}
                   placeholder="CRS-2026-0001"
-                  className="w-full bg-white/10 border border-white/20 text-primary-foreground placeholder:text-primary-foreground/40 pl-9 pr-4 py-3 text-sm font-mono tracking-wider focus:outline-none focus:ring-2 focus:ring-white/30"
+                  className="w-full rounded-full bg-white/10 border border-white/20 text-primary-foreground placeholder:text-primary-foreground/40 pl-11 pr-5 py-3.5 text-sm font-mono tracking-wider focus:outline-none focus:ring-2 focus:ring-white/30"
                 />
               </div>
               <button
                 type="submit"
-                className="bg-white text-primary font-bold text-sm px-6 py-3 hover:bg-white/90 transition-colors whitespace-nowrap"
+                className={buttonVariants({ variant: "light", size: "lg" })}
               >
-                {t("Ver estado", "Check status")} →
+                {t("Ver estado", "Check status")}
               </button>
             </form>
             <p className="mt-3 text-xs text-primary-foreground/40">

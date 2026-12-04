@@ -56,7 +56,7 @@ export function StorySection() {
     <section id="historia" className="scroll-mt-4 bg-background px-5 py-20 md:px-10 md:py-28">
       <div className="mx-auto max-w-[1320px]">
         <Reveal>
-          <p className="mb-3 text-xs font-bold uppercase text-primary">{t("Diario de impacto social", "Social impact journal")}</p>
+          <p className="mb-3 text-sm font-semibold text-primary">{t("Diario de impacto social", "Social impact journal")}</p>
           <h2 className="display max-w-4xl text-5xl leading-none md:text-6xl">{t("Hecho a mano en Cochabamba, con vidrio 100% reciclado", "Handmade in Cochabamba, from 100% recycled glass")}</h2>
         </Reveal>
 
@@ -131,7 +131,7 @@ export function GlassSteps() {
     <section id="como-se-hace" className="scroll-mt-4 bg-primary px-5 py-20 text-primary-foreground md:px-10 md:py-28">
       <div className="mx-auto max-w-[1320px]">
         <Reveal>
-          <p className="mb-3 text-xs font-bold uppercase text-secondary">{t("Cómo hacemos el vidrio", "The making of glass")}</p>
+          <p className="mb-3 text-sm font-semibold text-secondary">{t("Cómo hacemos el vidrio", "The making of glass")}</p>
           <h2 className="display text-5xl leading-none md:text-6xl">{t("Cinco pasos, todos a mano", "Five steps, all by hand")}</h2>
         </Reveal>
 
@@ -149,7 +149,7 @@ export function GlassSteps() {
               />
             ))}
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-5">
-              <p className="text-xs font-bold uppercase text-secondary">
+              <p className="text-sm font-semibold text-secondary">
                 {t("Paso", "Step")} {active + 1} / {steps.length}
               </p>
               <p className="display mt-1 text-2xl">{en ? steps[active]?.[1] : steps[active]?.[0]}</p>

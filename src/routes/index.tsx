@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, Check, ChevronDown, Menu, Send, Sparkles, X } fr
 import { Button } from "@/components/ui/button";
 import { ProcessScroll } from "@/components/ProcessScroll";
 import { TrackOrder } from "@/components/TrackOrder";
-import { AnnouncementCarousel } from "@/components/AnnouncementCarousel";
+import { Hero } from "@/components/Hero";
 import { QuickQuote, WhatsAppFab } from "@/components/QuickQuote";
 import { startTracking, track } from "@/lib/track";
 import { StorySection, GlassSteps } from "@/components/StorySection";
@@ -89,38 +89,39 @@ function Index() {
   const nav: [string, string, string, string?][] = [
     ["#regalos", "Catálogo", "Catalog", "vasos"],
     ["#regalos", "Envases para tu marca", "Packaging for brands", "envases"],
+    ["#proceso", "Cómo pedir", "How to order"],
     ["#historia", "Nuestra historia", "Our story"],
     ["#tracking", "Rastrear pedido", "Track order"],
   ];
 
   return (
     <main className="min-h-screen overflow-x-clip bg-background">
-      <header className="absolute inset-x-0 top-0 z-30 border-b border-primary-foreground/20 text-primary-foreground">
-        <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-4 px-5 md:px-10">
-          <a href="#inicio" className="flex items-center gap-3">
-            <img src={logoAsset.url} alt="CRISIL" className="h-10 w-10 object-contain" />
-            <span className="text-2xl font-bold tracking-[0.18em]">CRISIL</span>
+      <header className="relative z-30">
+        <div className="mx-auto flex h-[72px] max-w-[1400px] items-center justify-between gap-3 px-5 md:h-24 md:px-10">
+          <a href="#inicio" className="flex items-center gap-2.5 text-primary">
+            <img src={logoAsset.url} alt="" className="h-10 w-10 object-contain" />
+            <span className="text-xl font-bold tracking-[0.18em]">CRISIL</span>
           </a>
-          <nav className="hidden items-center gap-7 text-xs font-semibold uppercase lg:flex">
+          <nav className="hidden items-center gap-8 text-sm font-semibold text-foreground/75 lg:flex">
             {nav.map(([href, es, en, cat]) => (
-              <a key={es} href={href} className="hover:opacity-70" onClick={(e) => { e.preventDefault(); goTo(href, cat); }}>
+              <a key={es} href={href} className="transition-colors hover:text-primary" onClick={(e) => { e.preventDefault(); goTo(href, cat); }}>
                 {t(es, en)}
               </a>
             ))}
           </nav>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 text-primary md:gap-4">
             <LangToggle />
-            <Button className="hidden md:inline-flex" onClick={() => goTo("#proyecto")}>
-              {t("Iniciar mi proyecto", "Start my project")} <ArrowRight size={15} />
+            <Button className="hidden md:inline-flex" onClick={() => goTo("#cotizar")}>
+              {t("Pedir cotización", "Request a quote")}
             </Button>
-            <Button variant="ghost" className="h-11 w-11 px-0 text-primary-foreground lg:hidden" aria-label={t("Abrir menú", "Open menu")} onClick={() => setMenuOpen(!menuOpen)}>
+            <Button variant="ghost" className="h-11 w-11 px-0 text-primary lg:hidden" aria-label={t("Abrir menú", "Open menu")} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
               {menuOpen ? <X /> : <Menu />}
             </Button>
           </div>
         </div>
         {menuOpen && (
-          <nav className="border-t border-primary-foreground/20 bg-primary px-5 py-6 lg:hidden">
-            <div className="flex flex-col gap-5 text-sm font-semibold uppercase">
+          <nav className="absolute inset-x-3 top-full rounded-2xl border border-border bg-card p-6 shadow-xl lg:hidden">
+            <div className="flex flex-col gap-5 text-base font-semibold text-primary">
               {nav.map(([href, es, en, cat]) => (
                 <a key={es} href={href} onClick={(e) => { e.preventDefault(); goTo(href, cat); }}>
                   {t(es, en)}
@@ -131,8 +132,8 @@ function Index() {
         )}
       </header>
 
-      {/* 1. Portada: anuncios con fotos grandes */}
-      <AnnouncementCarousel />
+      {/* 1. Portada: caso Yango */}
+      <Hero />
 
       {/* 1b. Cotización rápida: 3 toques y abre WhatsApp (también para pedir reunión) */}
       <QuickQuote />
@@ -225,7 +226,7 @@ function GiftFlow({ category, setCategory, products, chooseProduct, viewDetails 
     <section id="regalos" className="scroll-mt-4 px-5 py-20 md:px-10 md:py-28">
       <div className="mx-auto max-w-[1320px]">
         <Reveal>
-        <p className="mb-3 text-xs font-bold uppercase text-primary">{t("Catálogo 2026 · Vidrio reciclado soplado a mano", "2026 Catalog · Hand-blown recycled glass")}</p>
+        <p className="mb-3 text-sm font-semibold text-primary">{t("Catálogo 2026 · Vidrio reciclado soplado a mano", "2026 Catalog · Hand-blown recycled glass")}</p>
         <h2 className="display text-5xl leading-none md:text-6xl">{t("Elige tus piezas", "Choose your pieces")}</h2>
         <p className="mt-5 max-w-2xl text-muted-foreground">
           {t("Regalos corporativos, cristalería y envases para tu marca, todo en un solo lugar. Todas las piezas se pueden personalizar con tu logo. Toca un producto para ver sus fotos y medidas.", "Corporate gifts, glassware and packaging for your brand, all in one place. Every piece can carry your logo. Tap a product to see its photos and measurements.")}
@@ -240,11 +241,11 @@ function GiftFlow({ category, setCategory, products, chooseProduct, viewDetails 
         </div>
         <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {products.map((product) => (
-            <article key={product.id} className="group flex flex-col border border-border bg-card">
+            <article key={product.id} className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card">
               <button type="button" onClick={() => viewDetails(product)} className={`relative aspect-[4/5] overflow-hidden ${product.category === "envases" ? "bg-white" : "bg-[#efebe5]"}`} aria-label={`${t("Ver detalle de", "View details of")} ${pt.name(product)}`}>
                 <ProductImage product={product} alt={pt.name(product)} />
                 {product.gallery && product.gallery.length > 1 && (
-                  <span className="absolute bottom-2 right-2 bg-primary/85 px-2 py-0.5 text-[10px] font-bold text-primary-foreground">
+                  <span className="absolute bottom-2 right-2 rounded-full bg-primary/85 px-2.5 py-1 text-[10px] font-bold text-primary-foreground">
                     {product.gallery.length} {t("fotos", "photos")}
                   </span>
                 )}
@@ -254,7 +255,7 @@ function GiftFlow({ category, setCategory, products, chooseProduct, viewDetails 
                 <h3 className="display mt-1 flex-1 text-xl leading-tight md:text-2xl">{pt.name(product)}</h3>
                 <div className="mt-4 flex flex-wrap items-center gap-2">
                   <Button className="h-9 w-full px-3 text-xs sm:w-auto" onClick={() => chooseProduct(product)}>
-                    {t("Cotizar", "Quote")} <ArrowRight size={13} />
+                    {t("Cotizar", "Quote")}
                   </Button>
                   <Button variant="ghost" className="hidden h-9 px-2 text-xs sm:inline-flex" onClick={() => viewDetails(product)}>
                     {t("Detalle", "Details")}
@@ -281,7 +282,7 @@ function DetailModal({ product, close, choose }: { product: Product; close: () =
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-primary/70 p-0 backdrop-blur-sm md:items-center md:p-6" onMouseDown={close}>
-      <div className="max-h-[92vh] w-full max-w-5xl overflow-auto bg-background" onMouseDown={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={name}>
+      <div className="max-h-[92vh] w-full max-w-5xl overflow-auto rounded-t-3xl bg-background md:rounded-3xl" onMouseDown={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={name}>
         <div className="grid md:grid-cols-2">
           <div className="bg-[#efebe5] p-3">
             <div className="aspect-[4/5] overflow-hidden">
@@ -304,8 +305,8 @@ function DetailModal({ product, close, choose }: { product: Product; close: () =
           <div className="p-7 md:p-10">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-2">
-                {product.code && <span className="rounded bg-primary px-2 py-0.5 font-mono text-xs font-bold text-primary-foreground">{product.code}</span>}
-                <p className="text-xs font-bold uppercase text-primary">{product.category === "envases" ? t("Envase para marca", "Brand packaging") : t("Regalo corporativo", "Corporate gift")}</p>
+                {product.code && <span className="rounded-full bg-primary px-3 py-1 font-mono text-xs font-bold text-primary-foreground">{product.code}</span>}
+                <p className="text-sm font-semibold text-primary">{product.category === "envases" ? t("Envase para marca", "Brand packaging") : t("Regalo corporativo", "Corporate gift")}</p>
               </div>
               <Button variant="ghost" className="h-10 w-10 p-0" onClick={close} aria-label={t("Cerrar", "Close")}>
                 <X />
@@ -315,7 +316,7 @@ function DetailModal({ product, close, choose }: { product: Product; close: () =
             <p className="mt-4 leading-7 text-muted-foreground">{pt.desc(product)}</p>
             {specs.length > 0 && (
               <div className="mt-6 border-t border-border pt-5">
-                <p className="mb-3 text-xs font-bold uppercase text-primary">{t("Medidas aproximadas", "Approximate measurements")}</p>
+                <p className="mb-3 text-sm font-semibold text-primary">{t("Medidas aproximadas", "Approximate measurements")}</p>
                 <div className="space-y-1.5 text-sm text-muted-foreground">
                   {specs.map((x) => (
                     <p key={x} className="border-b border-border/50 pb-1">
@@ -364,7 +365,7 @@ function Configurator({ product, step, setStep, form, update }: { product: Produ
       <div className="mx-auto max-w-5xl">
         <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row">
           <div>
-            <p className="text-xs font-bold uppercase text-primary">
+            <p className="text-sm font-semibold text-primary">
               {t("Tu proyecto", "Your project")} · {pt.name(product)}
             </p>
             <h2 className="display mt-2 text-5xl">{t("Configuremos tu pedido", "Let's set up your order")}</h2>
@@ -381,7 +382,7 @@ function Configurator({ product, step, setStep, form, update }: { product: Produ
             </div>
           ))}
         </div>
-        <div className="min-h-[430px] bg-card p-6 md:p-10">
+        <div className="min-h-[430px] rounded-3xl bg-card p-6 md:p-10">
           {step === 1 && <ChoiceStep title={t("¿Cuántas unidades necesitas?", "How many units do you need?")} options={QTY.map((q) => [q, q === "Otra cantidad" ? "Other amount" : q])} value={form.quantity} onChange={(v) => update("quantity", v)} />}
           {step === 2 && <ChoiceStep title={t("¿Quieres personalizar el producto?", "Would you like to customize it?")} options={CUSTOM} value={form.customization} onChange={(v) => update("customization", v)} />}
           {step === 3 && (
@@ -418,7 +419,7 @@ function ChoiceStep({ title, options, value, onChange }: { title: string; option
   const { lang, t } = useLang();
   return (
     <div>
-      <p className="text-xs font-bold uppercase text-primary">{t("Selecciona una opción", "Choose an option")}</p>
+      <p className="text-sm font-semibold text-primary">{t("Selecciona una opción", "Choose an option")}</p>
       <h3 className="display mt-3 text-4xl md:text-5xl">{title}</h3>
       <div className="mt-9 grid gap-3 sm:grid-cols-2">
         {options.map(([es, en]) => (
@@ -444,19 +445,19 @@ function ProjectFields({ form, update }: { form: FormState; update: (k: keyof Fo
   ];
   return (
     <div>
-      <p className="text-xs font-bold uppercase text-primary">{t("Datos de contacto", "Contact details")}</p>
+      <p className="text-sm font-semibold text-primary">{t("Datos de contacto", "Contact details")}</p>
       <h3 className="display mt-3 text-4xl">{t("Cuéntanos sobre tu proyecto", "Tell us about your project")}</h3>
       <div className="mt-8 grid gap-5 md:grid-cols-2">
         {fields.map(([key, es, en, type]) => (
-          <label key={key} className="text-xs font-bold uppercase text-muted-foreground">
+          <label key={key} className="text-sm font-semibold text-muted-foreground">
             {lang === "en" ? en : es}
-            <input type={type} value={form[key]} onChange={(e) => update(key, e.target.value)} className="mt-2 h-12 w-full border border-input bg-background px-4 text-base font-normal text-foreground outline-none focus:border-primary" />
+            <input type={type} value={form[key]} onChange={(e) => update(key, e.target.value)} className="mt-2 h-12 w-full rounded-xl border border-input bg-background px-4 text-base font-normal text-foreground outline-none focus:border-primary" />
           </label>
         ))}
-        <label className="text-xs font-bold uppercase text-muted-foreground">
+        <label className="text-sm font-semibold text-muted-foreground">
           {t("Ocasión", "Occasion")}
           <div className="relative">
-            <select value={form.occasion} onChange={(e) => update("occasion", e.target.value)} className="mt-2 h-12 w-full appearance-none border border-input bg-background px-4 text-base font-normal text-foreground outline-none focus:border-primary">
+            <select value={form.occasion} onChange={(e) => update("occasion", e.target.value)} className="mt-2 h-12 w-full appearance-none rounded-xl border border-input bg-background px-4 text-base font-normal text-foreground outline-none focus:border-primary">
               <option value="">{t("Seleccionar", "Select")}</option>
               {OCCASIONS.map(([es, en]) => (
                 <option key={es} value={es}>
@@ -467,9 +468,9 @@ function ProjectFields({ form, update }: { form: FormState; update: (k: keyof Fo
             <ChevronDown className="pointer-events-none absolute right-4 top-5" size={16} />
           </div>
         </label>
-        <label className="text-xs font-bold uppercase text-muted-foreground">
+        <label className="text-sm font-semibold text-muted-foreground">
           {t("Notas adicionales", "Additional notes")}
-          <textarea value={form.notes} onChange={(e) => update("notes", e.target.value)} className="mt-2 min-h-28 w-full resize-none border border-input bg-background p-4 text-base font-normal text-foreground outline-none focus:border-primary" />
+          <textarea value={form.notes} onChange={(e) => update("notes", e.target.value)} className="mt-2 min-h-28 w-full resize-none rounded-xl border border-input bg-background p-4 text-base font-normal text-foreground outline-none focus:border-primary" />
         </label>
       </div>
     </div>
@@ -491,7 +492,7 @@ function Summary({ product, form }: { product: Product; form: FormState }) {
   ];
   return (
     <div>
-      <p className="text-xs font-bold uppercase text-primary">{t("Tu proyecto", "Your project")}</p>
+      <p className="text-sm font-semibold text-primary">{t("Tu proyecto", "Your project")}</p>
       <h3 className="display mt-3 text-5xl">{t("Listo para solicitar tu propuesta", "Ready to request your proposal")}</h3>
       <div className="mt-9 divide-y divide-border border-y border-border">
         {rows.map(([k, v]) => (

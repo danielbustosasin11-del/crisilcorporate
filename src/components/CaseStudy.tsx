@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useLang } from "@/lib/i18n";
+import { buttonVariants } from "@/components/ui/button";
 import { WHATSAPP } from "@/lib/offers";
 import { Reveal } from "@/components/Reveal";
 
@@ -25,7 +26,7 @@ export function CaseStudy() {
     <section id="casos" className="scroll-mt-4 bg-card px-5 py-20 md:px-10 md:py-28">
       <div className="mx-auto grid max-w-[1200px] items-center gap-10 md:grid-cols-[1fr_1fr] md:gap-16">
         <Reveal>
-          <p className="mb-3 text-xs font-bold uppercase text-primary">{t("Caso real · Día del Médico", "Real case · Doctor's Day")}</p>
+          <p className="mb-3 text-sm font-semibold text-primary">{t("Caso real · Día del Médico", "Real case · Doctor's Day")}</p>
           <h2 className="display text-6xl leading-none md:text-7xl">CRISIL × COFAR</h2>
           <p className="mt-6 max-w-md text-lg leading-8 text-muted-foreground">
             {t(
@@ -37,14 +38,14 @@ export function CaseStudy() {
             href={`https://wa.me/${WHATSAPP}?text=${msg}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center gap-2 bg-primary px-6 py-4 text-xs font-bold uppercase text-primary-foreground hover:opacity-90"
+            className={buttonVariants({ size: "lg", className: "mt-8 whitespace-normal text-center" })}
           >
-            {t("Quiero algo así para mi empresa", "I want this for my company")} <ArrowRight size={15} />
+            {t("Quiero algo así para mi empresa", "I want this for my company")}
           </a>
         </Reveal>
 
         <Reveal variant="pop" delay={150}>
-          <div className="relative mx-auto aspect-[3/4] w-full max-w-md overflow-hidden bg-muted" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+          <div className="relative mx-auto aspect-[3/4] w-full max-w-md overflow-hidden rounded-3xl bg-muted" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
             {photos.map((src, n) => (
               <img
                 key={src}

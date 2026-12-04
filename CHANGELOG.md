@@ -2,6 +2,13 @@
 
 Registro de cada cambio y arreglo. Lo más reciente arriba.
 
+## 2026-12-04 · Parte 1 del rediseño (solo local, SIN publicar)
+- Portada fija con las copas de Yango (`Hero.tsx`). Reemplaza los anuncios rotativos, la oferta vencida del 30/11, la nieve y el trineo.
+- Botones nuevos: redondeados, azul CRISIL, sin mayúsculas ni amarillo.
+- Ahora sí cargan las tipografías de la marca (Cormorant Garamond y Manrope, en `public/fonts`).
+- El botón flotante de WhatsApp aparece recién al bajar.
+- Pendiente antes de publicar: permiso por escrito de Yango para usar su logo y las fotos.
+
 ## 2026-10-28 (5) (publicado en main)
 - Título de la portada de Halloween: "Vasos de fernet de vidrio soplado para Halloween" (antes "Ferneteras al por mayor…"). El mensaje de WhatsApp usa el mismo nombre.
 

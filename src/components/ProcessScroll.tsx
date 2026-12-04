@@ -35,7 +35,7 @@ export function ProcessScroll() {
       <div className="mx-auto max-w-[1320px]">
         <div className="mb-10 grid gap-6 md:mb-14 md:grid-cols-2">
           <div>
-            <p className="mb-3 text-xs font-bold uppercase text-primary">{tr("Una idea, hecha en vidrio", "An idea, made in glass")}</p>
+            <p className="mb-3 text-sm font-semibold text-primary">{tr("Una idea, hecha en vidrio", "An idea, made in glass")}</p>
             <h2 className="display text-5xl leading-none md:text-6xl">{tr("Así creamos tu proyecto", "How we create your project")}</h2>
           </div>
           <p className="max-w-md self-end text-muted-foreground">

@@ -34,7 +34,7 @@ export function PathChooser({ onGifts, onPackaging, nextId }: { onGifts: () => v
         </button>
 
         <Reveal>
-          <p className="mb-3 text-xs font-bold uppercase text-secondary">{t("Comencemos", "Let's begin")}</p>
+          <p className="mb-3 text-sm font-semibold text-secondary">{t("Comencemos", "Let's begin")}</p>
           <h2 className="display max-w-3xl pr-10 text-5xl leading-none md:text-6xl">{t("¿Qué estás buscando crear?", "What would you like to create?")}</h2>
           <p className="mt-5 text-primary-foreground/65">{t("Elige el camino que mejor describe tu proyecto.", "Choose the path that best fits your project.")}</p>
         </Reveal>

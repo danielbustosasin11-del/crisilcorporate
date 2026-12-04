@@ -1,3 +1,4 @@
+import { buttonVariants } from "@/components/ui/button";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
 // Idioma de la página: español o inglés.
@@ -74,15 +75,15 @@ export function LanguageGate() {
   if (asked) return null;
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-primary/80 p-5 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Idioma / Language">
-      <div className="w-full max-w-sm bg-background p-8 text-center">
+      <div className="w-full max-w-sm rounded-3xl bg-background p-8 text-center">
         <img src="/images/logo-crisil.png" alt="CRISIL" className="mx-auto h-14 w-14 object-contain" />
         <p className="display mt-4 text-3xl">¿En qué idioma?</p>
         <p className="text-sm text-muted-foreground">Which language would you like?</p>
         <div className="mt-7 grid grid-cols-2 gap-3">
-          <button type="button" onClick={() => setLang("es")} className="border border-primary bg-primary px-4 py-3 text-sm font-bold text-primary-foreground hover:opacity-90">
+          <button type="button" onClick={() => setLang("es")} className={buttonVariants({ size: "lg" })}>
             Español
           </button>
-          <button type="button" onClick={() => setLang("en")} className="border border-primary px-4 py-3 text-sm font-bold text-primary hover:bg-primary hover:text-primary-foreground">
+          <button type="button" onClick={() => setLang("en")} className={buttonVariants({ variant: "outline", size: "lg" })}>
             English
           </button>
         </div>
