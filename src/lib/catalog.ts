@@ -1441,9 +1441,11 @@ const yangoCustom: Product = {
 };
 export const bestsellers: Product[] = [
   byId("fernetero") && { ...byId("fernetero")!, badge: ["El más vendido", "Bestseller"] as [string, string] },
+  byId("floreros") && { ...byId("floreros")!, fit: "cover" as const },
   yangoCustom,
   byId("mate") && { ...byId("mate")!, fit: "cover" as const },
   byId("vg"),
-  byId("floreros"),
   byId("envase-fr") && { ...byId("envase-fr")!, gallery: ["/images/envases/fr-vacio.webp", "/images/envases/fr-lleno.webp"], fit: "contain" as const },
+  byId("jf"),
+  byId("jch"),
 ].filter(Boolean) as Product[];

@@ -133,7 +133,7 @@ Registro de cada cambio y arreglo. Lo más reciente arriba.
 - Compromisos: medio ambiente y trabajo y familias. Misión y visión al final.
 - Textos del caso de restaurante sin afirmar el modelo del bowl.
 
-## Parte 7 — Floreros de colección y jarras
-- Nueva sección "Floreros de colección" (una sola card con 5 fotos) y fila de "Jarras" con botón Cotizar por WhatsApp (src/components/Collection.tsx).
+## Parte 7 — Productos estilo tienda: más pedidos, floreros y jarras juntos
+- Una sola sección "Nuestros productos" con grilla compacta de 4 columnas (estilo Zara): sin bordes, foto 3:4, segunda foto al pasar el mouse. Incluye floreros y jarras.
 - 2 fotos nuevas de floreros; se retiró la etiqueta roja de una de ellas.
 - La card "Colección de Floreros" del catálogo ahora abre con las fotos nuevas.

@@ -12,7 +12,6 @@ import { StorySection } from "@/components/StorySection";
 import { BrandStrip } from "@/components/BrandStrip";
 import { Reveal } from "@/components/Reveal";
 import { CaseStudy } from "@/components/CaseStudy";
-import { Collection } from "@/components/Collection";
 import { VideoReel } from "@/components/VideoReel";
 import { InstagramPeek, INSTAGRAM_USER } from "@/components/InstagramPeek";
 import { bestsellers, categories, products, packagingProducts, type Product } from "@/lib/catalog";
@@ -147,8 +146,6 @@ function Index() {
       {/* 6. Catálogo único: regalos, cristalería y envases */}
       <GiftFlow showAll={showAll} setShowAll={setShowAll} category={category} setCategory={setCategory} products={visibleProducts} chooseProduct={chooseProduct} viewDetails={setDetails} />
 
-      <Collection />
-
       {selected && <Configurator product={selected} step={step} setStep={setStep} form={form} update={update} />}
 
       {/* 3. Cómo pedir (imágenes que cambian al bajar) */}
@@ -232,12 +229,12 @@ function GiftFlow({ showAll, setShowAll, category, setCategory, products, choose
   const { lang, t } = useLang();
   const pt = useProductText();
   return (
-    <section id="regalos" className="scroll-mt-4 px-5 py-20 md:px-10 md:py-28">
-      <div className="mx-auto max-w-[1320px]">
+    <section id="regalos" className="scroll-mt-4 px-3 py-16 md:px-6 md:py-20">
+      <div className="mx-auto max-w-[1400px]">
         <Reveal>
-        <h2 className="display text-5xl leading-none md:text-6xl">{showAll ? t("Todo el catálogo", "Full catalog") : t("Los más pedidos", "Bestsellers")}</h2>
-        <p className="mt-5 max-w-2xl text-muted-foreground">
-          {t("Todas las piezas se pueden personalizar con tu logo. Toca una para ver sus fotos y medidas.", "Every piece can carry your logo. Tap one to see its photos and measurements.")}
+        <h2 className="display text-4xl leading-none md:text-5xl">{showAll ? t("Todo el catálogo", "Full catalog") : t("Nuestros productos", "Our products")}</h2>
+        <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
+          {t("Los más pedidos, floreros y jarras. Todas las piezas se pueden personalizar con tu logo.", "Bestsellers, vases and pitchers. Every piece can carry your logo.")}
         </p>
         </Reveal>
         {showAll && (
@@ -249,7 +246,7 @@ function GiftFlow({ showAll, setShowAll, category, setCategory, products, choose
             ))}
           </div>
         )}
-        <div className={`${showAll ? "mt-7" : "mt-10"} grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3`}>
+        <div className={`${showAll ? "mt-7" : "mt-10"} grid grid-cols-2 gap-x-2 gap-y-7 md:grid-cols-4 md:gap-x-3`}>
           {(showAll ? products : bestsellers).map((product) => (
             <ProductCard key={product.id} product={product} chooseProduct={chooseProduct} viewDetails={viewDetails} />
           ))}
@@ -273,29 +270,21 @@ function GiftFlow({ showAll, setShowAll, category, setCategory, products, choose
 function ProductCard({ product, chooseProduct, viewDetails }: { product: Product; chooseProduct: (p: Product) => void; viewDetails: (p: Product) => void }) {
   const { t } = useLang();
   const pt = useProductText();
+  const alt = product.gallery && product.gallery.length > 1 ? product.gallery[1] : null;
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card">
-      <button type="button" onClick={() => viewDetails(product)} className={`relative aspect-[4/5] overflow-hidden ${product.category === "envases" || product.fit === "contain" ? "bg-white" : "bg-[#efebe5]"}`} aria-label={`${t("Ver detalle de", "View details of")} ${pt.name(product)}`}>
+    <article className="group flex flex-col">
+      <button type="button" onClick={() => viewDetails(product)} className={`relative aspect-[3/4] overflow-hidden ${product.category === "envases" || product.fit === "contain" ? "bg-white" : "bg-[#efebe5]"}`} aria-label={`${t("Ver detalle de", "View details of")} ${pt.name(product)}`}>
         <ProductImage product={product} alt={pt.name(product)} />
+        {alt && <img src={alt} alt="" loading="lazy" className="absolute inset-0 hidden h-full w-full object-cover opacity-0 transition-opacity duration-500 md:block md:group-hover:opacity-100" />}
         {product.badge && (
-          <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-primary shadow-sm">{t(product.badge[0], product.badge[1])}</span>
-        )}
-        {product.gallery && product.gallery.length > 1 && (
-          <span className="absolute bottom-3 right-3 rounded-full bg-primary/85 px-2.5 py-1 text-[11px] font-semibold text-primary-foreground">
-            {product.gallery.length} {t("fotos", "photos")}
-          </span>
+          <span className="absolute left-2 top-2 bg-white/90 px-2 py-0.5 text-[11px] font-medium text-primary">{t(product.badge[0], product.badge[1])}</span>
         )}
       </button>
-      <div className="flex flex-1 flex-col p-4 md:p-5">
-        <h3 className="display flex-1 text-xl leading-tight md:text-2xl">{pt.name(product)}</h3>
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          <Button size="sm" className="w-full sm:w-auto" onClick={() => chooseProduct(product)}>
-            {t("Cotizar", "Quote")}
-          </Button>
-          <Button variant="ghost" size="sm" className="hidden sm:inline-flex" onClick={() => viewDetails(product)}>
-            {t("Ver fotos", "See photos")}
-          </Button>
-        </div>
+      <div className="mt-2 flex items-start justify-between gap-2 px-0.5">
+        <h3 className="text-[13px] leading-tight">{pt.name(product)}</h3>
+        <button type="button" onClick={() => chooseProduct(product)} className="shrink-0 text-[13px] font-semibold text-primary underline underline-offset-4">
+          {t("Cotizar", "Quote")}
+        </button>
       </div>
     </article>
   );
