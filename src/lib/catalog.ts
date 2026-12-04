@@ -1385,8 +1385,8 @@ export const products: Product[] = [
   },
   {
     id: "floreros",
-    name: "Colección de Floreros",
-    nameEn: "Vase Collection",
+    name: "Florero FN",
+    nameEn: "FN Vase",
     category: "hogar",
     code: "FN / DEG / F / FE",
     description: "Más de 30 modelos de floreros soplados a mano, como el escultórico FN, también en caja de regalo. Consúltanos el catálogo completo.",
@@ -1404,12 +1404,11 @@ export const products: Product[] = [
     image: "/images/productos/floreros-lujo-1.webp",
     gallery: [
         "/images/productos/floreros-lujo-1.webp",
+        "/images/productos/florero-fn-solo.webp",
         "/images/productos/floreros-lujo-2.webp",
         "/images/productos/florero-fn.webp",
         "/images/productos/florero-fn-2.webp",
-        "/images/productos/floreros.webp",
-        "/images/productos/floreros-2.webp",
-        "/images/productos/floreros-3.webp"
+        "/images/productos/floreros.webp"
     ],
     fit: "contain",
     customizationAvailable: true,
@@ -1425,12 +1424,12 @@ export const products: Product[] = [
 const byId = (id: string) => [...products, ...packagingProducts].find((p) => p.id === id);
 const yangoCustom: Product = {
   id: "personalizado-yango",
-  name: "Copa con tu logo",
-  nameEn: "Flute with your logo",
+  name: "Diseño con tu marca",
+  nameEn: "Design with your brand",
   category: "copas",
   code: "CH9 + LOGO",
-  description: "Copa flauta soplada a mano con el logo de tu empresa. Así quedaron las copas que hicimos para Yango.",
-  descriptionEn: "A hand-blown flute with your company logo. This is how the flutes we made for Yango turned out.",
+  description: "Cualquier pieza del catálogo con el diseño de tu marca. Así quedaron las copas que hicimos para Yango.",
+  descriptionEn: "Any catalog piece with your brand design. This is how the flutes we made for Yango turned out.",
   image: "/images/yango/copas-barra.webp",
   gallery: ["/images/yango/copas-barra.webp", "/images/yango/copas-primer-plano.webp", "/images/productos/ch9.webp"],
   customizationAvailable: true,
@@ -1439,13 +1438,31 @@ const yangoCustom: Product = {
   active: true,
   badge: ["Personalizado", "Custom"],
 };
+const corporateGifts: Product = {
+  id: "regalos-corporativos",
+  name: "Regalos corporativos personalizados",
+  nameEn: "Custom corporate gifts",
+  category: "bar",
+  code: "KIT + LOGO",
+  description: "Kits de regalo para tu equipo o tus clientes: vidrio soplado a mano con tu logo, en caja de regalo.",
+  descriptionEn: "Gift kits for your team or clients: hand-blown glass with your logo, in a gift box.",
+  image: "/images/navidad/kit-regalos.webp",
+  gallery: ["/images/navidad/kit-regalos.webp", "/images/regalos-fernetera.jpg"],
+  customizationAvailable: true,
+  minimumOrder: 25,
+  featured: true,
+  active: true,
+  badge: ["Corporativo", "Corporate"],
+};
 export const bestsellers: Product[] = [
   byId("fernetero") && { ...byId("fernetero")!, badge: ["El más vendido", "Bestseller"] as [string, string] },
   byId("floreros") && { ...byId("floreros")!, fit: "cover" as const },
   yangoCustom,
   byId("mate") && { ...byId("mate")!, fit: "cover" as const },
-  byId("vg"),
-  byId("envase-fr") && { ...byId("envase-fr")!, gallery: ["/images/envases/fr-vacio.webp", "/images/envases/fr-lleno.webp"], fit: "contain" as const },
+  corporateGifts,
+  byId("bv-sp"),
+  byId("envase-fr13") && { ...byId("envase-fr13")!, gallery: ["/images/envases/fr13-vacio.webp", "/images/envases/fr13-lleno.webp"], fit: "contain" as const },
   byId("jf"),
   byId("jch"),
+  byId("mix-rio"),
 ].filter(Boolean) as Product[];

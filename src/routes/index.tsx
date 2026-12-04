@@ -246,7 +246,7 @@ function GiftFlow({ showAll, setShowAll, category, setCategory, products, choose
             ))}
           </div>
         )}
-        <div className={`${showAll ? "mt-7" : "mt-10"} grid grid-cols-2 gap-x-2 gap-y-7 md:grid-cols-4 md:gap-x-3`}>
+        <div className={`${showAll ? "mt-7" : "mt-10"} grid grid-cols-2 gap-x-2 gap-y-7 md:grid-cols-5 md:gap-x-3`}>
           {(showAll ? products : bestsellers).map((product) => (
             <ProductCard key={product.id} product={product} chooseProduct={chooseProduct} viewDetails={viewDetails} />
           ))}

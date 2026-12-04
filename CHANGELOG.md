@@ -137,3 +137,6 @@ Registro de cada cambio y arreglo. Lo más reciente arriba.
 - Una sola sección "Nuestros productos" con grilla compacta de 4 columnas (estilo Zara): sin bordes, foto 3:4, segunda foto al pasar el mouse. Incluye floreros y jarras.
 - 2 fotos nuevas de floreros; se retiró la etiqueta roja de una de ellas.
 - La card "Colección de Floreros" del catálogo ahora abre con las fotos nuevas.
+
+## Parte 7c — Ajustes de la grilla de productos
+- "Florero FN" (fotos: ambiente + foto sola del FN), "Diseño con tu marca", Vaso Urbano, Botella FR13, nueva card "Regalos corporativos personalizados" y Set Mix Río XL; grilla de 5 columnas.
